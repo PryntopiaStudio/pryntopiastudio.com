@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — STA Coach Organizer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font-family:'Archivo','Helvetica Neue',Arial,sans-serif}
+a{color:#fff}
+.page{max-width:920px;margin:0 auto;padding:40px 28px 72px}
+header.site{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;justify-content:space-between;margin-bottom:44px}
+header.site .brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+header.site .brand img{height:64px;width:auto;display:block}
+header.site .contact{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;font-family:'Space Mono','Courier New',monospace;font-size:15px}
+header.site .phone{border:2px solid #fff;padding:6px 12px;text-decoration:none;color:#fff}
+header.site .email{color:#fff}
+p.body{color:#e9e9e9;line-height:1.65}
+.muted{color:#a3a3a3}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.door{display:flex;flex-direction:column;align-items:center;gap:22px;background:#000;border:1px solid #2b2b2b;padding:44px 16px 36px;cursor:pointer;text-decoration:none;color:#fff;font-family:inherit}
+.door .logo-wrap{position:relative;line-height:0}
+.door img.logo{max-width:216px;width:100%;height:auto;display:block}
+.door img.pmark{position:absolute;right:2px;bottom:2px;width:16px;height:auto}
+.door .label{font-family:'Archivo','Helvetica Neue',Arial,sans-serif;font-weight:800;letter-spacing:.34em;text-indent:.34em;font-size:19px;text-transform:uppercase}
+.door.apps:hover,.door.apps:focus-visible{border-color:#fff;outline:none}
+.door.videos:hover,.door.videos:focus-visible{border-color:#e8232a;outline:none}
+.door.stores:hover,.door.stores:focus-visible{border-color:#d4af37;outline:none}
+.door.apps .label{color:#fff}
+.door.videos .label{color:#e8232a}
+.door.stores .label{color:#d4af37}
+section.view{border-top:3px solid #fff;padding-top:28px}
+section.view.videos{border-top-color:#e8232a}
+section.view.stores{border-top-color:#d4af37}
+.section-head{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.section-head h2{font-size:46px;font-weight:800;margin:0 0 8px;letter-spacing:.02em}
+section.view.videos h2{color:#e8232a}
+section.view.stores h2{color:#d4af37}
+.section-head .home-link{font-family:'Space Mono','Courier New',monospace;font-size:14px;color:#a3a3a3;text-decoration:none}
+.section-head .home-link:hover{color:#fff}
+.note{color:#a3a3a3;font-size:14px;margin:0 0 28px}
+.home-btn{display:inline-block;margin-bottom:26px;background:none;border:1px solid #2b2b2b;color:#e9e9e9;font-family:'Space Mono','Courier New',monospace;font-size:14px;padding:8px 14px;cursor:pointer}
+.home-btn:hover{border-color:#fff;color:#fff}
+.app-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:20px}
+.app-card{border:1px solid #2b2b2b;padding:22px 14px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.app-card a.store-link{text-decoration:none;color:#fff;display:flex;flex-direction:column;align-items:center;gap:10px}
+.app-card img{width:76px;height:76px;border-radius:18px;object-fit:cover;display:block}
+.app-card .name{font-weight:700;font-size:16px;line-height:1.3}
+.badge{font-family:'Space Mono','Courier New',monospace;font-size:13px;letter-spacing:.24em;text-transform:uppercase;background:#fff;color:#000;padding:3px 8px}
+.app-card .coming{font-family:'Space Mono','Courier New',monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#a3a3a3}
+.app-card .privacy{font-family:'Space Mono','Courier New',monospace;font-size:12px;color:#a3a3a3;text-decoration:underline}
+.app-card .privacy:hover{color:#fff}
+.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.video-card{display:flex;gap:16px;align-items:center;border:1px solid #2b2b2b;padding:18px;text-decoration:none;color:#fff}
+.video-card:hover{border-color:#e8232a}
+.video-card img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none}
+.video-card .vname{font-weight:700;font-size:17px;margin-bottom:4px}
+.video-card .vcounts{font-size:14px;color:#e9e9e9}
+.video-card .vcounts b{color:#e8232a;font-weight:700}
+.store-list{display:flex;flex-direction:column;gap:36px}
+.store-entry{display:grid;grid-template-columns:64px 1fr;gap:8px 18px;border-top:1px solid #2b2b2b;padding-top:24px}
+.store-entry .num{font-family:'Space Mono','Courier New',monospace;font-size:20px;color:#d4af37}
+.store-entry h3{margin:0 0 4px;font-size:22px;font-weight:800}
+.store-entry .kicker{font-family:'Space Mono','Courier New',monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#a3a3a3;margin:0 0 10px}
+.store-entry p{color:#e9e9e9;line-height:1.65;margin:0 0 14px}
+.store-entry .shop{color:#d4af37;text-decoration:underline;text-underline-offset:3px}
+.store-entry .badge.gold{background:#d4af37;color:#000}
+.store-entry .meta{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+footer.site{border-top:1px solid #2b2b2b;margin-top:64px;padding-top:24px;color:#a3a3a3;font-size:14px;line-height:1.7}
+footer.site a{color:#fff}
+.policy h1{font-size:38px;font-weight:800;margin:0 0 6px}
+.policy .meta{color:#a3a3a3;font-size:15px;line-height:1.7;margin:0 0 24px}
+.policy h2{font-size:22px;font-weight:700;margin:32px 0 10px}
+.policy p{color:#e9e9e9;line-height:1.7;margin:0 0 14px}
+.policy ul{color:#e9e9e9;line-height:1.7;margin:0 0 14px;padding-left:22px}
+.policy li{margin-bottom:6px}
+.policy .callout{border:1px solid #fff;padding:16px 18px;margin:0 0 24px;font-weight:700}
+.policy .eyebrow{font-family:'Space Mono','Courier New',monospace;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#a3a3a3;margin:0 0 10px}
+.policy .subtitle{font-size:20px;font-weight:700;margin:0 0 6px}
+.privacy-list{list-style:none;padding:0;margin:0}
+.privacy-list li{margin-bottom:10px}
+.privacy-list a{font-size:17px}
+@media (max-width:560px){
+  .page{padding:28px 20px 56px}
+  .doors{grid-template-columns:1fr}
+  .door img.logo{max-width:188px}
+  .section-head h2{font-size:34px}
+  .app-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+  .video-grid{grid-template-columns:1fr}
+  header.site .brand img{height:52px}
+  .policy h1{font-size:30px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="site"><a class="brand" href="../../index.html"><img src="../../assets/pryntopia-logo-white.jpg" alt="Pryntopia Studio logo — a stylized P with ink drops inside a shield, above the words PRYNTOPIA STUDIO"></a><div class="contact"><a class="phone" href="tel:+12016873312">(201) 687-3312</a><a class="email" href="mailto:pryntopiastudio@gmail.com">pryntopiastudio@gmail.com</a></div></header>
+<main class="policy">
+<p class="eyebrow">Sports Truth Academy</p>
+<h1>Privacy Policy &mdash; STA Coach Organizer</h1>
+<p class="meta">Effective date: November 25, 2026<br>Made by: Sports Truth Academy &mdash; Pedro Perez</p>
+<p>This policy explains, in plain language, what information STA Coach Organizer handles, where it stays, and what it never does. The short version: almost everything stays on your iPhone and nowhere else.</p>
+<h2>1. What STA Coach Organizer is</h2>
+<p>STA Coach Organizer is a coach&rsquo;s planner for iPhone. It helps a coach plan and run training with week and month views, a roster of athletes, sessions, attendance, parent sign-up and RSVP, and payment tracking.</p>
+<p>It is built to work on one device, without an account.</p>
+<h2>2. Information stored only on your iPhone</h2>
+<p>The information you enter in the app is stored only on your own iPhone. It is never sent to us, to a server, or anywhere else.</p>
+<p>That information can include:</p>
+<ul><li>Athlete names, ages, and levels</li>
+<li>Parent contact information &mdash; a phone number or email address</li>
+<li>Session details &mdash; date, time, location, and notes</li>
+<li>Attendance &mdash; IN, OUT, No Reply, and HERE</li>
+<li>Payment status &mdash; whether an athlete is marked paid or unpaid for a session</li></ul>
+<p>There is no account, no sign-up, no sign-in, no server, and no cloud backup for this data.</p>
+<p>Because the data lives only on the phone, if the phone is lost, broken, or reset, the data is gone. We cannot recover it for you.</p>
+<h2>3. Information collected by third parties</h2>
+<p>The app itself does not send your roster, sessions, or contact information anywhere. Two outside services are used for ads and purchases, and they handle data under their own policies:</p>
+<ul><li>Google AdMob &mdash; ads. The free version of the app shows ads served by Google AdMob. AdMob may collect device identifiers, approximate location, and advertising data, and use it for advertising purposes.</li>
+<li>Apple StoreKit &mdash; Remove Ads purchase. The Remove Ads in-app purchase is handled by Apple through StoreKit. Apple processes that purchase under Apple&rsquo;s own privacy policy.</li></ul>
+<p>Those are the only third parties involved. Your athlete, parent, session, attendance, and payment-status information is not shared with them.</p>
+<h2>4. What the app does not do</h2>
+<ul><li>Does not track you across other apps or websites.</li>
+<li>Does not sell data &mdash; to anyone, for any reason.</li>
+<li>Does not share data with anyone except AdMob, for ads, as described above.</li>
+<li>Does not use analytics to monitor how you use the app.</li></ul>
+<h2>5. Children&rsquo;s information</h2>
+<p>STA Coach Organizer is used by coaches and parents to organize youth athletes. A coach, or a parent signing up their own child, enters an athlete&rsquo;s name, age, and parent contact information.</p>
+<p>That information stays on the device that entered it. It is never transmitted, shared, or sold.</p>
+<p>A parent can ask the coach to delete their child&rsquo;s information from the coach&rsquo;s device at any time, and the coach can delete it inside the app right away.</p>
+<h2>6. Payments and Remove Ads</h2>
+<p>Remove Ads &mdash; $4.99, one time. Remove Ads is a one-time $4.99 purchase handled entirely by Apple. The app does not process or store your payment card details.</p>
+<p>Session payments are tracked, not processed. The app only records payment status &mdash; whether an athlete&rsquo;s spot for a session is marked paid or unpaid. Parents pay the coach directly. There is no payment processor built into the app, and no money moves through the app.</p>
+<h2>7. Deleting your information</h2>
+<p>You are in control of the data on your device:</p>
+<ul><li>Delete individual athletes and sessions inside the app at any time.</li>
+<li>Delete the sample data inside the app.</li>
+<li>Deleting the app from your iPhone removes all of its data from that phone.</li></ul>
+<p>Because we never receive your data, there is nothing for us to delete on a server.</p>
+<h2>8. Changes to this policy</h2>
+<p>If this policy changes, we will update this page and change the effective date at the top. Please check the date at the top to see the current version.</p>
+<h2>9. Contact</h2>
+<p>Questions about this privacy policy? Contact us:</p>
+<p>Pedro Perez<br>Sports Truth Academy<br><a href="mailto:pedroperezbrand@gmail.com">pedroperezbrand@gmail.com</a></p>
+<p class="muted">STA Coach Organizer &mdash; Privacy Policy. Effective November 25, 2026.</p>
+</main>
+<footer class="site">Pryntopia Studio<br><a href="mailto:pryntopiastudio@gmail.com">pryntopiastudio@gmail.com</a> · <a href="tel:+12016873312">(201) 687-3312</a></footer>
+</div>
+</body>
+</html>

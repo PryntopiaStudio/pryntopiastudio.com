@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pryntopia Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font-family:'Archivo','Helvetica Neue',Arial,sans-serif}
+a{color:#fff}
+.page{max-width:920px;margin:0 auto;padding:40px 28px 72px}
+header.site{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;justify-content:space-between;margin-bottom:44px}
+header.site .brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+header.site .brand img{height:64px;width:auto;display:block}
+header.site .contact{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;font-family:'Space Mono','Courier New',monospace;font-size:15px}
+header.site .phone{border:2px solid #fff;padding:6px 12px;text-decoration:none;color:#fff}
+header.site .email{color:#fff}
+p.body{color:#e9e9e9;line-height:1.65}
+.muted{color:#a3a3a3}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.door{display:flex;flex-direction:column;align-items:center;gap:22px;background:#000;border:1px solid #2b2b2b;padding:44px 16px 36px;cursor:pointer;text-decoration:none;color:#fff;font-family:inherit}
+.door .logo-wrap{position:relative;display:inline-block;line-height:0}
+.door img.logo{max-width:216px;width:100%;height:auto;display:block}
+.door img.pmark{position:absolute;right:2px;bottom:2px;width:16px;height:auto}
+.door .label{font-family:'Archivo','Helvetica Neue',Arial,sans-serif;font-weight:800;letter-spacing:.34em;text-indent:.34em;font-size:19px;text-transform:uppercase}
+.door.apps:hover,.door.apps:focus-visible{border-color:#fff;outline:none}
+.door.videos:hover,.door.videos:focus-visible{border-color:#e8232a;outline:none}
+.door.stores:hover,.door.stores:focus-visible{border-color:#d4af37;outline:none}
+.door.apps .label{color:#fff}
+.door.videos .label{color:#e8232a}
+.door.stores .label{color:#d4af37}
+section.view{border-top:3px solid #fff;padding-top:28px}
+section.view.videos{border-top-color:#e8232a}
+section.view.stores{border-top-color:#d4af37}
+.section-head{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.section-head h2{font-size:46px;font-weight:800;margin:0 0 8px;letter-spacing:.02em}
+section.view.videos h2{color:#e8232a}
+section.view.stores h2{color:#d4af37}
+.section-head .home-link{font-family:'Space Mono','Courier New',monospace;font-size:14px;color:#a3a3a3;text-decoration:none}
+.section-head .home-link:hover{color:#fff}
+.note{color:#a3a3a3;font-size:14px;margin:0 0 28px}
+.home-btn{display:inline-block;margin-bottom:26px;background:none;border:1px solid #2b2b2b;color:#e9e9e9;font-family:'Space Mono','Courier New',monospace;font-size:14px;padding:8px 14px;cursor:pointer}
+.home-btn:hover{border-color:#fff;color:#fff}
+.app-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:20px}
+.app-card{border:1px solid #2b2b2b;padding:22px 14px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.app-card a.store-link{text-decoration:none;color:#fff;display:flex;flex-direction:column;align-items:center;gap:10px}
+.app-card img{width:76px;height:76px;border-radius:18px;object-fit:cover;display:block}
+.app-card .name{font-weight:700;font-size:16px;line-height:1.3}
+.badge{font-family:'Space Mono','Courier New',monospace;font-size:13px;letter-spacing:.24em;text-transform:uppercase;background:#fff;color:#000;padding:3px 8px}
+.app-card .coming{font-family:'Space Mono','Courier New',monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#a3a3a3}
+.app-card .privacy{font-family:'Space Mono','Courier New',monospace;font-size:12px;color:#a3a3a3;text-decoration:underline}
+.app-card .privacy:hover{color:#fff}
+.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.video-card{display:flex;gap:16px;align-items:center;border:1px solid #2b2b2b;padding:18px;text-decoration:none;color:#fff}
+.video-card:hover{border-color:#e8232a}
+.video-card img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none}
+.video-card .vname{font-weight:700;font-size:17px;margin-bottom:4px}
+.video-card .vcounts{font-size:14px;color:#e9e9e9}
+.video-card .vcounts b{color:#e8232a;font-weight:700}
+.store-list{display:flex;flex-direction:column;gap:36px}
+.store-entry{display:grid;grid-template-columns:64px 1fr;gap:8px 18px;border-top:1px solid #2b2b2b;padding-top:24px}
+.store-entry .num{font-family:'Space Mono','Courier New',monospace;font-size:20px;color:#d4af37}
+.store-entry h3{margin:0 0 4px;font-size:22px;font-weight:800}
+.store-entry .kicker{font-family:'Space Mono','Courier New',monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#a3a3a3;margin:0 0 10px}
+.store-entry p{color:#e9e9e9;line-height:1.65;margin:0 0 14px}
+.store-entry .shop{color:#d4af37;text-decoration:underline;text-underline-offset:3px}
+.store-entry .badge.gold{background:#d4af37;color:#000}
+.store-entry .meta{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+footer.site{border-top:1px solid #2b2b2b;margin-top:64px;padding-top:24px;color:#a3a3a3;font-size:14px;line-height:1.7}
+footer.site a{color:#fff}
+.policy h1{font-size:38px;font-weight:800;margin:0 0 6px}
+.policy .meta{color:#a3a3a3;font-size:15px;line-height:1.7;margin:0 0 24px}
+.policy h2{font-size:22px;font-weight:700;margin:32px 0 10px}
+.policy p{color:#e9e9e9;line-height:1.7;margin:0 0 14px}
+.policy ul{color:#e9e9e9;line-height:1.7;margin:0 0 14px;padding-left:22px}
+.policy li{margin-bottom:6px}
+.policy .callout{border:1px solid #fff;padding:16px 18px;margin:0 0 24px;font-weight:700}
+.policy .eyebrow{font-family:'Space Mono','Courier New',monospace;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#a3a3a3;margin:0 0 10px}
+.policy .subtitle{font-size:20px;font-weight:700;margin:0 0 6px}
+.privacy-list{list-style:none;padding:0;margin:0}
+.privacy-list li{margin-bottom:10px}
+.privacy-list a{font-size:17px}
+@media (max-width:560px){
+  .page{padding:28px 20px 56px}
+  .doors{grid-template-columns:1fr}
+  .door img.logo{max-width:188px}
+  .section-head h2{font-size:34px}
+  .app-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+  .video-grid{grid-template-columns:1fr}
+  header.site .brand img{height:52px}
+  .policy h1{font-size:30px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="site"><a class="brand" href="index.html"><img src="assets/pryntopia-logo-white.jpg" alt="Pryntopia Studio logo — a stylized P with ink drops inside a shield, above the words PRYNTOPIA STUDIO"></a><div class="contact"><a class="phone" href="tel:+12016873312">(201) 687-3312</a><a class="email" href="mailto:pryntopiastudio@gmail.com">pryntopiastudio@gmail.com</a></div></header>
+<div class="doors" id="doors">
+  <button class="door apps" type="button" data-view="apps"><span class="logo-wrap"><img class="logo" src="assets/pryntopia-logo-white.jpg" alt="Pryntopia Studio logo"><img class="pmark" src="assets/pryntopia-p-mark-white.png" alt=""></span><span class="label">Apps</span></button>
+  <button class="door videos" type="button" data-view="videos"><span class="logo-wrap"><img class="logo" src="assets/pryntopia-logo-red-transparent.png" alt="Pryntopia Studio logo in red"><img class="pmark" src="assets/pryntopia-p-mark-white.png" alt=""></span><span class="label">Videos</span></button>
+  <button class="door stores" type="button" data-view="stores"><span class="logo-wrap"><img class="logo" src="assets/pryntopia-logo-gold-transparent.png" alt="Pryntopia Studio logo in gold"><img class="pmark" src="assets/pryntopia-p-mark-white.png" alt=""></span><span class="label">Stores</span></button>
+</div>
+
+<section class="view apps" id="view-apps" hidden>
+  <button class="home-btn" type="button" data-home>&larr; Home</button>
+  <div class="section-head"><h2>APPS</h2><a class="home-link" href="#" data-home>Home</a></div>
+  <div class="app-grid">
+<div class="app-card"><a class="store-link" href="https://apps.apple.com/app/sports-truth-academy/id6837867848"><img src="assets/sta.png" alt="Sports Truth Academy app icon"><span class="name">Sports Truth Academy</span><span class="badge">Live</span></a></div>
+<div class="app-card"><a class="store-link" href="https://apps.apple.com/app/prynplan/id6839703978"><img src="assets/prynplan.png" alt="PrynPlan app icon"><span class="name">PrynPlan</span><span class="badge">Live</span></a><a class="privacy" href="privacy/prynplan/">Privacy</a></div>
+<div class="app-card"><a class="store-link" href="https://apps.apple.com/app/id6838442954"><img src="assets/play-designer.png" alt="STA Play Designer app icon"><span class="name">STA Play Designer</span><span class="badge">Live</span></a><a class="privacy" href="privacy/play-designer/">Privacy</a></div>
+<div class="app-card"><img src="assets/kjv-bible.png" alt="KJV Bible app icon"><span class="name">KJV Bible</span><span class="coming">Coming soon</span><a class="privacy" href="privacy/kjv-bible/">Privacy</a></div>
+<div class="app-card"><a class="store-link" href="https://apps.apple.com/app/id6838349656"><img src="assets/data-hush.png" alt="Data Hush app icon"><span class="name">Data Hush</span><span class="badge">Live</span></a><a class="privacy" href="privacy/data-hush/">Privacy</a></div>
+<div class="app-card"><a class="store-link" href="https://apps.apple.com/app/pryntwin/id6841044077"><img src="assets/pryntwin.png" alt="PrynTwin app icon"><span class="name">PrynTwin</span><span class="badge">Live</span></a><a class="privacy" href="privacy/pryntwin/">Privacy</a></div>
+<div class="app-card"><img src="assets/pryn-voice.png" alt="Pryn Voice app icon"><span class="name">Pryn Voice</span><span class="coming">Coming soon</span><a class="privacy" href="privacy/pryn-voice/">Privacy</a></div>
+<div class="app-card"><img src="assets/coach-organizer.png" alt="STA Coach Organizer app icon"><span class="name">STA Coach Organizer</span><span class="coming">Coming soon</span><a class="privacy" href="privacy/coach-organizer/">Privacy</a></div>
+<div class="app-card"><a class="store-link" href="https://apps.apple.com/app/id6838859391"><img src="assets/exit-15.png" alt="Exit 15: Invasion app icon"><span class="name">Exit 15: Invasion</span><span class="badge">Live</span></a><a class="privacy" href="privacy/exit-15/">Privacy</a></div>
+<div class="app-card"><a class="store-link" href="https://apps.apple.com/app/id6841023980"><img src="assets/party-picks.png" alt="Party Picks Play-Along app icon"><span class="name">Party Picks Play-Along</span><span class="badge">Live</span></a><a class="privacy" href="privacy/party-picks/">Privacy</a></div>
+<div class="app-card"><img src="assets/bubble-blitz.webp" alt="STA Bubble Blitz app icon"><span class="name">STA Bubble Blitz</span><span class="coming">Coming soon</span></div>
+  </div>
+</section>
+
+<section class="view videos" id="view-videos" hidden>
+  <button class="home-btn" type="button" data-home>&larr; Home</button>
+  <div class="section-head"><h2>VIDEOS</h2><a class="home-link" href="#" data-home>Home</a></div>
+  <p class="note">Subscriber and video counts as of Dec 1, 2026</p>
+  <div class="video-grid">
+<a class="video-card" href="https://www.youtube.com/@FilmIn5-1"><img src="assets/film-in-5-avatar.jpg" alt="Film in 5 channel avatar"><span><span class="vname">Film in 5</span><br><span class="vcounts"><b>2</b> subscribers · <b>28</b> videos</span></span></a>
+<a class="video-card" href="https://www.youtube.com/@TheUnheardScaryStorySagas"><img src="assets/unheard-avatar.jpg" alt="The Unheard Scary Story Sagas channel avatar"><span><span class="vname">The Unheard Scary Story Sagas</span><br><span class="vcounts"><b>14</b> subscribers · <b>28</b> videos</span></span></a>
+<a class="video-card" href="https://www.youtube.com/@CaseInEight"><img src="assets/case-in-eight-avatar.jpg" alt="Case in Eight channel avatar"><span><span class="vname">Case in Eight</span><br><span class="vcounts"><b>7</b> subscribers · <b>28</b> videos</span></span></a>
+<a class="video-card" href="https://www.youtube.com/@PartyPicksTV"><img src="assets/party-picks-tv-avatar.jpg" alt="Party Picks TV channel avatar"><span><span class="vname">Party Picks TV</span><br><span class="vcounts"><b>5</b> subscribers · <b>10</b> videos</span></span></a>
+<a class="video-card" href="https://www.youtube.com/@PartyPicksPlus"><img src="assets/party-picks-plus-avatar.jpg" alt="Party Picks Plus channel avatar"><span><span class="vname">Party Picks Plus</span><br><span class="vcounts"><b>5</b> subscribers · <b>15</b> videos</span></span></a>
+<a class="video-card" href="https://www.youtube.com/@InglesdelaManana"><img src="assets/ingles-de-la-manana-avatar.jpg" alt="Inglés de la Mañana channel avatar"><span><span class="vname">Inglés de la Mañana</span><br><span class="vcounts"><b>4</b> subscribers · <b>23</b> videos</span></span></a>
+  </div>
+</section>
+
+<section class="view stores" id="view-stores" hidden>
+  <button class="home-btn" type="button" data-home>&larr; Home</button>
+  <div class="section-head"><h2>STORES</h2><a class="home-link" href="#" data-home>Home</a></div>
+  <div class="store-list">
+    <div class="store-entry">
+      <span class="num">01</span>
+      <div>
+        <h3>Pryntopia Studio on Shopify</h3>
+        <p class="kicker">Commerce &middot; Gifts &amp; Toys</p>
+        <p>Fun finds, learning toys, squishies, and personalized gifts &mdash; made to be loved, priced to move.</p>
+        <div class="meta"><a class="shop" href="https://pryntopiastudio.myshopify.com">Shop the store &rarr;</a><span class="badge gold">Live</span></div>
+      </div>
+    </div>
+    <div class="store-entry">
+      <span class="num">02</span>
+      <div>
+        <h3>Pryntopia Studio on TeePublic</h3>
+        <p class="kicker">Commerce &middot; Apparel &amp; Design</p>
+        <p>The design storefront &mdash; 30+ original designs, including the &ldquo;X Is Life&rdquo; series, boxing-quote shirts, and Sports Truth / Academy shirts.</p>
+        <div class="meta"><a class="shop" href="https://www.teepublic.com/user/pryntopia-studio">Shop the TeePublic store &rarr;</a><span class="badge gold">Live</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var doors=document.getElementById('doors');
+  var views={apps:document.getElementById('view-apps'),videos:document.getElementById('view-videos'),stores:document.getElementById('view-stores')};
+  function show(name){
+    doors.hidden=!!name;
+    Object.keys(views).forEach(function(k){views[k].hidden=(k!==name);});
+    if(name){views[name].scrollIntoView();}
+    else{window.scrollTo(0,0);}
+  }
+  document.querySelectorAll('.door').forEach(function(b){
+    b.addEventListener('click',function(){show(b.getAttribute('data-view'));});
+  });
+  document.querySelectorAll('[data-home]').forEach(function(el){
+    el.addEventListener('click',function(e){e.preventDefault();show(null);});
+  });
+})();
+</script>
+</div>
+</body>
+</html>

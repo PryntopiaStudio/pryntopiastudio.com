@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy for Pryn Voice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font-family:'Archivo','Helvetica Neue',Arial,sans-serif}
+a{color:#fff}
+.page{max-width:920px;margin:0 auto;padding:40px 28px 72px}
+header.site{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;justify-content:space-between;margin-bottom:44px}
+header.site .brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+header.site .brand img{height:64px;width:auto;display:block}
+header.site .contact{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;font-family:'Space Mono','Courier New',monospace;font-size:15px}
+header.site .phone{border:2px solid #fff;padding:6px 12px;text-decoration:none;color:#fff}
+header.site .email{color:#fff}
+p.body{color:#e9e9e9;line-height:1.65}
+.muted{color:#a3a3a3}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.door{display:flex;flex-direction:column;align-items:center;gap:22px;background:#000;border:1px solid #2b2b2b;padding:44px 16px 36px;cursor:pointer;text-decoration:none;color:#fff;font-family:inherit}
+.door .logo-wrap{position:relative;line-height:0}
+.door img.logo{max-width:216px;width:100%;height:auto;display:block}
+.door img.pmark{position:absolute;right:2px;bottom:2px;width:16px;height:auto}
+.door .label{font-family:'Archivo','Helvetica Neue',Arial,sans-serif;font-weight:800;letter-spacing:.34em;text-indent:.34em;font-size:19px;text-transform:uppercase}
+.door.apps:hover,.door.apps:focus-visible{border-color:#fff;outline:none}
+.door.videos:hover,.door.videos:focus-visible{border-color:#e8232a;outline:none}
+.door.stores:hover,.door.stores:focus-visible{border-color:#d4af37;outline:none}
+.door.apps .label{color:#fff}
+.door.videos .label{color:#e8232a}
+.door.stores .label{color:#d4af37}
+section.view{border-top:3px solid #fff;padding-top:28px}
+section.view.videos{border-top-color:#e8232a}
+section.view.stores{border-top-color:#d4af37}
+.section-head{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.section-head h2{font-size:46px;font-weight:800;margin:0 0 8px;letter-spacing:.02em}
+section.view.videos h2{color:#e8232a}
+section.view.stores h2{color:#d4af37}
+.section-head .home-link{font-family:'Space Mono','Courier New',monospace;font-size:14px;color:#a3a3a3;text-decoration:none}
+.section-head .home-link:hover{color:#fff}
+.note{color:#a3a3a3;font-size:14px;margin:0 0 28px}
+.home-btn{display:inline-block;margin-bottom:26px;background:none;border:1px solid #2b2b2b;color:#e9e9e9;font-family:'Space Mono','Courier New',monospace;font-size:14px;padding:8px 14px;cursor:pointer}
+.home-btn:hover{border-color:#fff;color:#fff}
+.app-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:20px}
+.app-card{border:1px solid #2b2b2b;padding:22px 14px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.app-card a.store-link{text-decoration:none;color:#fff;display:flex;flex-direction:column;align-items:center;gap:10px}
+.app-card img{width:76px;height:76px;border-radius:18px;object-fit:cover;display:block}
+.app-card .name{font-weight:700;font-size:16px;line-height:1.3}
+.badge{font-family:'Space Mono','Courier New',monospace;font-size:13px;letter-spacing:.24em;text-transform:uppercase;background:#fff;color:#000;padding:3px 8px}
+.app-card .coming{font-family:'Space Mono','Courier New',monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#a3a3a3}
+.app-card .privacy{font-family:'Space Mono','Courier New',monospace;font-size:12px;color:#a3a3a3;text-decoration:underline}
+.app-card .privacy:hover{color:#fff}
+.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.video-card{display:flex;gap:16px;align-items:center;border:1px solid #2b2b2b;padding:18px;text-decoration:none;color:#fff}
+.video-card:hover{border-color:#e8232a}
+.video-card img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none}
+.video-card .vname{font-weight:700;font-size:17px;margin-bottom:4px}
+.video-card .vcounts{font-size:14px;color:#e9e9e9}
+.video-card .vcounts b{color:#e8232a;font-weight:700}
+.store-list{display:flex;flex-direction:column;gap:36px}
+.store-entry{display:grid;grid-template-columns:64px 1fr;gap:8px 18px;border-top:1px solid #2b2b2b;padding-top:24px}
+.store-entry .num{font-family:'Space Mono','Courier New',monospace;font-size:20px;color:#d4af37}
+.store-entry h3{margin:0 0 4px;font-size:22px;font-weight:800}
+.store-entry .kicker{font-family:'Space Mono','Courier New',monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#a3a3a3;margin:0 0 10px}
+.store-entry p{color:#e9e9e9;line-height:1.65;margin:0 0 14px}
+.store-entry .shop{color:#d4af37;text-decoration:underline;text-underline-offset:3px}
+.store-entry .badge.gold{background:#d4af37;color:#000}
+.store-entry .meta{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+footer.site{border-top:1px solid #2b2b2b;margin-top:64px;padding-top:24px;color:#a3a3a3;font-size:14px;line-height:1.7}
+footer.site a{color:#fff}
+.policy h1{font-size:38px;font-weight:800;margin:0 0 6px}
+.policy .meta{color:#a3a3a3;font-size:15px;line-height:1.7;margin:0 0 24px}
+.policy h2{font-size:22px;font-weight:700;margin:32px 0 10px}
+.policy p{color:#e9e9e9;line-height:1.7;margin:0 0 14px}
+.policy ul{color:#e9e9e9;line-height:1.7;margin:0 0 14px;padding-left:22px}
+.policy li{margin-bottom:6px}
+.policy .callout{border:1px solid #fff;padding:16px 18px;margin:0 0 24px;font-weight:700}
+.policy .eyebrow{font-family:'Space Mono','Courier New',monospace;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#a3a3a3;margin:0 0 10px}
+.policy .subtitle{font-size:20px;font-weight:700;margin:0 0 6px}
+.privacy-list{list-style:none;padding:0;margin:0}
+.privacy-list li{margin-bottom:10px}
+.privacy-list a{font-size:17px}
+@media (max-width:560px){
+  .page{padding:28px 20px 56px}
+  .doors{grid-template-columns:1fr}
+  .door img.logo{max-width:188px}
+  .section-head h2{font-size:34px}
+  .app-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+  .video-grid{grid-template-columns:1fr}
+  header.site .brand img{height:52px}
+  .policy h1{font-size:30px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="site"><a class="brand" href="../../index.html"><img src="../../assets/pryntopia-logo-white.jpg" alt="Pryntopia Studio logo — a stylized P with ink drops inside a shield, above the words PRYNTOPIA STUDIO"></a><div class="contact"><a class="phone" href="tel:+12016873312">(201) 687-3312</a><a class="email" href="mailto:pryntopiastudio@gmail.com">pryntopiastudio@gmail.com</a></div></header>
+<main class="policy">
+<h1>Privacy Policy for Pryn Voice</h1>
+<p class="meta">Effective date: November 29, 2026<br>Contact: <a href="mailto:pryntopiastudio@gmail.com">pryntopiastudio@gmail.com</a></p>
+<p>Pryn Voice is a voice changer. Record yourself, or import an audio or video file you already have, pick one of 47 voices, hear it back changed, and save it as a clip. That is the whole idea &mdash; and it all happens on your phone.</p>
+<h2>What the app collects: your recordings stay on your phone</h2>
+<p>Your voice recordings, your saved clips, and your custom presets are stored only on your phone. There is no account, no sign-up, no email, no name, and no analytics by the app itself. We do not see your recordings, your clips, or your presets. We could not &mdash; nothing you record or save in Pryn Voice ever leaves your phone.</p>
+<p>If you delete the app, your presets and saved clips are deleted with it. If the phone is lost, they are gone with it.</p>
+<h2>Permissions the app asks for, and only when you use them</h2>
+<ul><li>Microphone &mdash; only when you tap record, to record your voice so you can change it. The recording stays on this phone.</li>
+<li>Files &mdash; only when you tap import, to read the audio or video file you choose. The app reads only the file you pick.</li></ul>
+<p>The app does not use the microphone for anything else, and it does not send recordings anywhere.</p>
+<h2>What the app cannot do</h2>
+<p>No app can change your voice live in a regular phone, FaceTime, or WhatsApp call &mdash; iOS only lets an app use the microphone for itself. Pryn Voice records, changes, and saves your voice; it does not sit inside your calls, and it does not claim to.</p>
+<h2>Advertising</h2>
+<p>Pryn Voice is free, and it shows ads. Ads are full-screen interstitials from Google AdMob, shown only after you save a clip or download one as a WAV file &mdash; never when the app opens &mdash; with a 30-minute cooldown between ads.</p>
+<p>AdMob may collect your device identifier / advertising ID, approximate location, and information about the ads you see and tap, to show ads and measure them. That collection is by AdMob, not by Pryn Voice. Pryn Voice itself does not share your recordings, clips, or presets with AdMob or anyone else.</p>
+<p>A one-time $2.99 &ldquo;Remove Ads&rdquo; purchase removes all ads. The purchase itself is handled by Apple &mdash; Pryn Voice does not see your payment details.</p>
+<h2>Children</h2>
+<p>Pryn Voice does not knowingly collect any data from anyone, including children, because it collects no data at all beyond what AdMob collects for advertising (see Advertising above). Recordings, clips, and presets never leave the phone.</p>
+<h2>Changes to this policy</h2>
+<p>If this policy changes, the new version will be posted here with a new effective date. The app itself will not send you a notice &mdash; there is no account to send one to.</p>
+<h2>Contact</h2>
+<p>Questions about this policy: <a href="mailto:pryntopiastudio@gmail.com">pryntopiastudio@gmail.com</a> (Pryntopia Studio).</p>
+
+</main>
+<footer class="site">Pryntopia Studio<br><a href="mailto:pryntopiastudio@gmail.com">pryntopiastudio@gmail.com</a> · <a href="tel:+12016873312">(201) 687-3312</a></footer>
+</div>
+</body>
+</html>
