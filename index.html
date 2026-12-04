@@ -21,7 +21,7 @@ header.site .phone{border:2px solid #fff;padding:6px 12px;text-decoration:none;c
 header.site .email{color:#fff}
 p.body{color:#e9e9e9;line-height:1.65}
 .muted{color:#a3a3a3}
-.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.doors{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 .door{display:flex;flex-direction:column;align-items:center;gap:22px;background:#000;border:1px solid #2b2b2b;padding:44px 16px 36px;cursor:pointer;text-decoration:none;color:#fff;font-family:inherit}
 .door .logo-wrap{position:relative;display:inline-block;line-height:0}
 .door img.logo{max-width:216px;width:100%;height:auto;display:block}
@@ -30,9 +30,11 @@ p.body{color:#e9e9e9;line-height:1.65}
 .door.apps:hover,.door.apps:focus-visible{border-color:#fff;outline:none}
 .door.videos:hover,.door.videos:focus-visible{border-color:#e8232a;outline:none}
 .door.stores:hover,.door.stores:focus-visible{border-color:#d4af37;outline:none}
+.door.sta:hover,.door.sta:focus-visible{border-color:#dd1404;outline:none}
 .door.apps .label{color:#fff}
 .door.videos .label{color:#e8232a}
 .door.stores .label{color:#d4af37}
+.door.sta .label{color:#f4ad1d;font-size:16px;letter-spacing:.22em;text-indent:.22em;white-space:nowrap}
 section.view{border-top:3px solid #fff;padding-top:28px}
 section.view.videos{border-top-color:#e8232a}
 section.view.stores{border-top-color:#d4af37}
@@ -103,6 +105,7 @@ footer.site a{color:#fff}
   <button class="door apps" type="button" data-view="apps"><span class="logo-wrap"><img class="logo" src="assets/pryntopia-logo-white.jpg" alt="Pryntopia Studio logo"><img class="pmark" src="assets/pryntopia-p-mark-white.png" alt=""></span><span class="label">Apps</span></button>
   <button class="door videos" type="button" data-view="videos"><span class="logo-wrap"><img class="logo" src="assets/pryntopia-logo-red-transparent.png" alt="Pryntopia Studio logo in red"><img class="pmark" src="assets/pryntopia-p-mark-white.png" alt=""></span><span class="label">Videos</span></button>
   <button class="door stores" type="button" data-view="stores"><span class="logo-wrap"><img class="logo" src="assets/pryntopia-logo-gold-transparent.png" alt="Pryntopia Studio logo in gold"><img class="pmark" src="assets/pryntopia-p-mark-white.png" alt=""></span><span class="label">Stores</span></button>
+  <a class="door sta" href="sta/index.html"><span class="logo-wrap"><img class="logo" src="assets/sta-logo-transparent.png" alt="Sports Truth Academy logo — SPORTS TRUTH above a red and gold shield, ACADEMY below"></span><span class="label">Sports Truth Academy</span></a>
 </div>
 
 <section class="view apps" id="view-apps" hidden>
@@ -115,7 +118,7 @@ footer.site a{color:#fff}
 <div class="app-card"><img src="assets/kjv-bible.png" alt="KJV Bible app icon"><span class="name">KJV Bible</span><span class="coming">Coming soon</span><a class="privacy" href="privacy/kjv-bible/">Privacy</a></div>
 <div class="app-card"><a class="store-link" href="https://apps.apple.com/app/id6838349656"><img src="assets/data-hush.png" alt="Data Hush app icon"><span class="name">Data Hush</span><span class="badge">Live</span></a><a class="privacy" href="privacy/data-hush/">Privacy</a></div>
 <div class="app-card"><a class="store-link" href="https://apps.apple.com/app/pryntwin/id6841044077"><img src="assets/pryntwin.png" alt="PrynTwin app icon"><span class="name">PrynTwin</span><span class="badge">Live</span></a><a class="privacy" href="privacy/pryntwin/">Privacy</a></div>
-<div class="app-card"><img src="assets/pryn-voice.png" alt="Pryn Voice app icon"><span class="name">Pryn Voice</span><span class="coming">Coming soon</span><a class="privacy" href="privacy/pryn-voice/">Privacy</a></div>
+<div class="app-card"><img src="assets/pryn-voice.png" alt="PrynVoice app icon"><span class="name">PrynVoice</span><span class="coming">Coming soon</span><a class="privacy" href="privacy/pryn-voice/">Privacy</a></div>
 <div class="app-card"><img src="assets/coach-organizer.png" alt="STA Coach Organizer app icon"><span class="name">STA Coach Organizer</span><span class="coming">Coming soon</span><a class="privacy" href="privacy/coach-organizer/">Privacy</a></div>
 <div class="app-card"><a class="store-link" href="https://apps.apple.com/app/id6838859391"><img src="assets/exit-15.png" alt="Exit 15: Invasion app icon"><span class="name">Exit 15: Invasion</span><span class="badge">Live</span></a><a class="privacy" href="privacy/exit-15/">Privacy</a></div>
 <div class="app-card"><a class="store-link" href="https://apps.apple.com/app/id6841023980"><img src="assets/party-picks.png" alt="Party Picks Play-Along app icon"><span class="name">Party Picks Play-Along</span><span class="badge">Live</span></a><a class="privacy" href="privacy/party-picks/">Privacy</a></div>
@@ -171,7 +174,7 @@ footer.site a{color:#fff}
     if(name){views[name].scrollIntoView();}
     else{window.scrollTo(0,0);}
   }
-  document.querySelectorAll('.door').forEach(function(b){
+  document.querySelectorAll('.door[data-view]').forEach(function(b){
     b.addEventListener('click',function(){show(b.getAttribute('data-view'));});
   });
   document.querySelectorAll('[data-home]').forEach(function(el){
