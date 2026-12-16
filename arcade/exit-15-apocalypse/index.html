@@ -161,7 +161,7 @@
           <button type="button" class="diffBtn levelBtn" data-level="4" aria-label="Level 4, Alpha Runner boss">4</button>
           <button type="button" class="diffBtn levelBtn" data-level="5" aria-label="Level 5, JYNX final boss">5</button>
         </div>
-        <div class="tiny" id="levelNote" style="margin-top:6px">Level 1 · Brute boss</div>
+        <div class="tiny" id="levelNote" style="margin-top:6px">Level 1 · Brute boss</div><script>(function(){var q=new URLSearchParams(location.search);var n=Math.min(5,Math.max(1,parseInt(q.get('level')||'1',10)||1));var bosses=['Brute','The Brute','Surgeon Brute','Alpha Runner','JYNX'];document.getElementById('levelNote').textContent='Level '+n+' · '+bosses[n-1]+' boss'+(n<5?' + Queen Spitter':'');document.querySelectorAll('.levelBtn').forEach(function(b){b.classList.toggle('sel',parseInt(b.dataset.level,10)===n);});})();</script>
       </div>
       <div class="btnCol">
         <button class="bigbtn" id="startBtn">▶ START THE HUNT</button>
