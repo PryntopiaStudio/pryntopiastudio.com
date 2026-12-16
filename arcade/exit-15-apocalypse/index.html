@@ -157,11 +157,12 @@
         <div class="diffRow" id="levelRow">
           <button type="button" class="diffBtn levelBtn sel" data-level="1" aria-label="Level 1, Brute boss">1</button>
           <button type="button" class="diffBtn levelBtn" data-level="2" aria-label="Level 2, The Brute boss">2</button>
-          <button type="button" class="diffBtn levelBtn" data-level="3" aria-label="Level 3, Surgeon Brute boss">3</button>
-          <button type="button" class="diffBtn levelBtn" data-level="4" aria-label="Level 4, Alpha Runner boss">4</button>
-          <button type="button" class="diffBtn levelBtn" data-level="5" aria-label="Level 5, JYNX final boss">5</button>
+          <button type="button" class="diffBtn levelBtn" data-level="3" aria-label="Level 3, Queen Spitter boss">3</button>
+          <button type="button" class="diffBtn levelBtn" data-level="4" aria-label="Level 4, Surgeon Brute boss">4</button>
+          <button type="button" class="diffBtn levelBtn" data-level="5" aria-label="Level 5, Alpha Runner boss">5</button>
+          <button type="button" class="diffBtn levelBtn" data-level="6" aria-label="Level 6, JYNX final boss">6</button>
         </div>
-        <div class="tiny" id="levelNote" style="margin-top:6px">Level 1 · Brute boss</div><script>(function(){var q=new URLSearchParams(location.search);var n=Math.min(5,Math.max(1,parseInt(q.get('level')||'1',10)||1));var bosses=['Brute','The Brute','Surgeon Brute','Alpha Runner','JYNX'];document.getElementById('levelNote').textContent='Level '+n+' · '+bosses[n-1]+' boss'+(n<5?' + Queen Spitter':'');document.querySelectorAll('.levelBtn').forEach(function(b){b.classList.toggle('sel',parseInt(b.dataset.level,10)===n);});})();</script>
+        <div class="tiny" id="levelNote" style="margin-top:6px">Level 1 · Brute boss</div><script>(function(){var q=new URLSearchParams(location.search);var n=Math.min(6,Math.max(1,parseInt(q.get('level')||'1',10)||1));var bosses=['Brute','The Brute','Queen Spitter','Surgeon Brute','Alpha Runner','JYNX'];document.getElementById('levelNote').textContent='Level '+n+' · '+bosses[n-1]+' boss';document.querySelectorAll('.levelBtn').forEach(function(b){b.classList.toggle('sel',parseInt(b.dataset.level,10)===n);});})();</script>
       </div>
       <div class="btnCol">
         <button class="bigbtn" id="startBtn">▶ START THE HUNT</button>
@@ -586,19 +587,19 @@ function setDifficulty(elite){
   if(nb&&eb){ nb.classList.toggle('sel',!elite); eb.classList.toggle('sel',elite); nb.setAttribute('aria-pressed',String(!elite)); eb.setAttribute('aria-pressed',String(elite)); }
 }
 let pluto=null;
-/* 5 LEVELS × 3 waves each, then it loops harder. Weather is per-level. */
-const LEVELS=[{name:'DAY',weather:'day'},{name:'RAIN',weather:'rain'},{name:'SNOW',weather:'snow'},{name:'FOG',weather:'fog'},{name:'DARK',weather:'dark'}];
-function levelOfWave(w){ return Math.floor((Math.max(1,w)-1)/3)%5+1; }
+/* 6 LEVELS × 3 waves each, then it loops harder. Weather is per-level. */
+const LEVELS=[{name:'DAY',weather:'day'},{name:'RAIN',weather:'rain'},{name:'SNOW',weather:'snow'},{name:'FOG',weather:'fog'},{name:'DARK',weather:'dark'},{name:'APOCALYPSE',weather:'dark'}];
+function levelOfWave(w){ return Math.floor((Math.max(1,w)-1)/3)%6+1; }
 let curLevel=1, curWeather='day';
 /* Level jump (Pedro Dec 15): ?level=3 / ?level=4 starts straight there,
-   &boss=1 guarantees that level's bosses in the opening horde. */
-const LEVEL_BOSSES=['Brute','The Brute','Surgeon Brute','Alpha Runner','JYNX'];
+   each level has ONE boss, spawned once on its first wave. */
+const LEVEL_BOSSES=['Brute','The Brute','Queen Spitter','Surgeon Brute','Alpha Runner','JYNX'];
 const _qs=new URLSearchParams(location.search);
-let selectedLevel=Math.min(5,Math.max(1,parseInt(_qs.get('level')||'1',10)||1));
+let selectedLevel=Math.min(6,Math.max(1,parseInt(_qs.get('level')||'1',10)||1));
 window.__bossPreview=_qs.get('boss')==='1'||_qs.get('boss')==='preview';
 function updateLevelUI(){
   document.querySelectorAll('.levelBtn').forEach(function(b){ const on=parseInt(b.dataset.level,10)===selectedLevel; b.classList.toggle('sel',on); b.setAttribute('aria-pressed',String(on)); });
-  const note=document.getElementById('levelNote'); if(note) note.textContent='Level '+selectedLevel+' · '+LEVEL_BOSSES[selectedLevel-1]+' boss'+(selectedLevel<5?' + Queen Spitter':'');
+  const note=document.getElementById('levelNote'); if(note) note.textContent='Level '+selectedLevel+' · '+LEVEL_BOSSES[selectedLevel-1]+' boss';
 }
 const SUPER_TIME=30;
 const cam={x:0,y:0};
@@ -628,9 +629,9 @@ function startWave(n){
   // opening horde
   const count = Math.round((9 + n*2) * DIFF.countMul);
   for(let i=0;i<count;i++) spawnAlien(false);
-  if(window.__bossPreview){ window.__bossPreview=false; spawnAlien(false,'brute'); spawnAlien(false,'ufo'); }
+  window.__bossPreview=false; if((n-1)%3===0){ spawnAlien(false, (curLevel===3||curLevel===6)?'ufo':'brute'); } // ONE boss per level, once: L1 Brute, L2 The Brute, L3 Queen Spitter, L4 Surgeon Brute, L5 Alpha Runner, L6 JYNX
   if((n-1)%3===0){ // first wave of a level: LEVEL banner with the level's name
-    const loopN=Math.floor((n-1)/15);
+    const loopN=Math.floor((n-1)/18);
     showBanner('LEVEL '+curLevel, LEVELS[curLevel-1].name+(loopN>0?' · ROUND '+(loopN+1):'')+' — Wave '+n+(n===1 ? ' — the neighbors need you, SWIFT!' : ' — '+neighborsLeft+' neighbors out there!'));
     if(n>1 && window.Exit15Bridge){ Exit15Bridge.onBreak('levelcomplete'); if(Exit15Bridge.noteLevelComplete) Exit15Bridge.noteLevelComplete(); } // native app only — a new level starting means the last one was completed; no-op on web
   } else {
@@ -680,17 +681,16 @@ function spawnAlien(anywhere,forcedType){
   let type='green';
   if(wave>=2 && roll<0.16) type='fast';
   else if(wave>=3 && roll<0.30) type='grey';
-  if(wave>=3 && Math.random()<Math.min(0.05+wave*0.012,0.14)) type='brute';
-  if(Math.random()<0.07) type='ufo';
-  if(forcedType) type=forcedType;
+  if(forcedType) type=forcedType; // bosses never roll randomly: one boss per level, spawned once (see startWave)
+  if((type==='brute'||type==='ufo') && aliens.some(function(a){return a.boss;})) return; // never two bosses / two copies
   const base = {
     green:{hp:2,sp:78,r:15,score:100,col:'#57e33d'},
     fast:{hp:1,sp:138,r:12,score:150,col:'#b6ff4d'},
     grey:{hp:5,sp:66,r:16,score:250,col:'#aab4c0'},
     brute:{hp:36,sp:46,r:30,score:750,col:'#2fbf4f'},
-    ufo:{hp:24,sp:74,r:31,score:500,col:'#c0c8d8'},
+    ufo:(levelOfWave(wave)===3?{hp:14,sp:46,r:31,score:500,col:'#7ee787'}:{hp:24,sp:62,r:31,score:1000,col:'#c0c8d8'}), // Queen Spitter (L3) nerfed beatable: HP 24->14, speed 74->46; JYNX (L6) keeps final-boss stats
   }[type];
-  const loopN=Math.floor((wave-1)/15); // after Level 5 the loop makes them meaner
+  const loopN=Math.floor((wave-1)/18); // after Level 6 the loop makes them meaner
   const bonusHp = loopN>0 && (type==='grey'||type==='brute'||type==='ufo') ? loopN : 0;
   /* Brutes & saucers are BOSSES: real health pools, plus armorCd — the
      timer behind their SUPER SWIFT armor (see the bullet-hit code). */
@@ -1054,7 +1054,7 @@ function update(dt){
     // touch player
     if(dist(a.x,a.y,player.x,player.y) < a.r+player.r-4 && a.touchCd<=0){
       a.touchCd=0.7;
-      const dmg = a.boss?16 : a.type==='grey'?9 : 6;
+      const dmg = a.look==='queen'?8 : a.boss?16 : a.type==='grey'?9 : 6; // Queen touch damage nerfed 16->8
       damagePlayer(dmg * DIFF.dmgMul, a);
     }
     // touch neighbor -> abduction!
@@ -1753,8 +1753,9 @@ function badGuyLook(type){
   if(type==='green') return 'shambler';
   if(type==='fast') return 'runner';
   if(type==='grey') return 'spitter';
-  if(type==='brute') return ['brute-zombie','the-brute','surgeon','alpha'][Math.floor((Math.max(1,wave)-1)/3)%4];
-  if(type==='ufo') return ((wave-1)%15)>=12 ? 'jynx' : 'queen'; // JYNX is the final boss: final level only
+  var lv=levelOfWave(wave);
+  if(type==='brute') return {1:'brute-zombie',2:'the-brute',4:'surgeon',5:'alpha'}[lv]||'brute-zombie';
+  if(type==='ufo') return lv>=6 ? 'jynx' : 'queen'; // Queen Spitter Level 3 only; JYNX final boss Level 6 only
   return 'shambler';
 }
 function drawAlien(a){
