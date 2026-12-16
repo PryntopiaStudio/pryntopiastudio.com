@@ -152,6 +152,17 @@
           <button type="button" class="diffBtn" id="diffEliteBtn" aria-pressed="false">ELITE</button>
         </div>
       </div>
+      <div class="diffBox">
+        <div class="diffLabel">START AT LEVEL</div>
+        <div class="diffRow" id="levelRow">
+          <button type="button" class="diffBtn levelBtn sel" data-level="1" aria-label="Level 1, Brute boss">1</button>
+          <button type="button" class="diffBtn levelBtn" data-level="2" aria-label="Level 2, The Brute boss">2</button>
+          <button type="button" class="diffBtn levelBtn" data-level="3" aria-label="Level 3, Surgeon Brute boss">3</button>
+          <button type="button" class="diffBtn levelBtn" data-level="4" aria-label="Level 4, Alpha Runner boss">4</button>
+          <button type="button" class="diffBtn levelBtn" data-level="5" aria-label="Level 5, JYNX final boss">5</button>
+        </div>
+        <div class="tiny" id="levelNote" style="margin-top:6px">Level 1 · Brute boss</div>
+      </div>
       <div class="btnCol">
         <button class="bigbtn" id="startBtn">▶ START THE HUNT</button>
         <button class="bigbtn ghost" id="howtoBtn">? HOW TO PLAY</button>
@@ -579,6 +590,16 @@ let pluto=null;
 const LEVELS=[{name:'DAY',weather:'day'},{name:'RAIN',weather:'rain'},{name:'SNOW',weather:'snow'},{name:'FOG',weather:'fog'},{name:'DARK',weather:'dark'}];
 function levelOfWave(w){ return Math.floor((Math.max(1,w)-1)/3)%5+1; }
 let curLevel=1, curWeather='day';
+/* Level jump (Pedro Dec 15): ?level=3 / ?level=4 starts straight there,
+   &boss=1 guarantees that level's bosses in the opening horde. */
+const LEVEL_BOSSES=['Brute','The Brute','Surgeon Brute','Alpha Runner','JYNX'];
+const _qs=new URLSearchParams(location.search);
+let selectedLevel=Math.min(5,Math.max(1,parseInt(_qs.get('level')||'1',10)||1));
+window.__bossPreview=_qs.get('boss')==='1'||_qs.get('boss')==='preview';
+function updateLevelUI(){
+  document.querySelectorAll('.levelBtn').forEach(function(b){ const on=parseInt(b.dataset.level,10)===selectedLevel; b.classList.toggle('sel',on); b.setAttribute('aria-pressed',String(on)); });
+  const note=document.getElementById('levelNote'); if(note) note.textContent='Level '+selectedLevel+' · '+LEVEL_BOSSES[selectedLevel-1]+' boss'+(selectedLevel<5?' + Queen Spitter':'');
+}
 const SUPER_TIME=30;
 const cam={x:0,y:0};
 
@@ -588,7 +609,7 @@ function resetGame(){
   pluto = { x:HUB_C.x-44, y:HUB_C.y+18, r:10, walk:0, face:0.6, barkCd:5+Math.random()*6, barkT:0, moving:false };
   aliens=[]; bullets=[]; neighborsArr=[]; particles=[]; popups=[]; powerups=[]; beams=[]; tapRings=[]; canvasTouches={}; tapTarget=null; tapHeld=false; lockAlien=null;
   score=0; wave=0; zapped=0; saved=0; lost=0; shake=0; timeAlive=0;
-  startWave(1);
+  startWave((selectedLevel-1)*3+1);
   updateHUD();
 }
 function startWave(n){
@@ -607,6 +628,7 @@ function startWave(n){
   // opening horde
   const count = Math.round((9 + n*2) * DIFF.countMul);
   for(let i=0;i<count;i++) spawnAlien(false);
+  if(window.__bossPreview){ window.__bossPreview=false; spawnAlien(false,'brute'); spawnAlien(false,'ufo'); }
   if((n-1)%3===0){ // first wave of a level: LEVEL banner with the level's name
     const loopN=Math.floor((n-1)/15);
     showBanner('LEVEL '+curLevel, LEVELS[curLevel-1].name+(loopN>0?' · ROUND '+(loopN+1):'')+' — Wave '+n+(n===1 ? ' — the neighbors need you, SWIFT!' : ' — '+neighborsLeft+' neighbors out there!'));
@@ -652,7 +674,7 @@ function pickSpawnPoint(far){
   if(insideOval(x,y,10) && !insideOval(player.x,player.y,0)){ x=OVAL_GATE.cx; y=OVAL.y+OVAL.h+80; } // funnel to the Oval gate
   return {x,y};
 }
-function spawnAlien(anywhere){
+function spawnAlien(anywhere,forcedType){
   const p = pickSpawnPoint(anywhere);
   const roll = Math.random();
   let type='green';
@@ -660,6 +682,7 @@ function spawnAlien(anywhere){
   else if(wave>=3 && roll<0.30) type='grey';
   if(wave>=3 && Math.random()<Math.min(0.05+wave*0.012,0.14)) type='brute';
   if(Math.random()<0.07) type='ufo';
+  if(forcedType) type=forcedType;
   const base = {
     green:{hp:2,sp:78,r:15,score:100,col:'#57e33d'},
     fast:{hp:1,sp:138,r:12,score:150,col:'#b6ff4d'},
@@ -2202,6 +2225,10 @@ function refreshAimUI(){
 refreshAimUI();
 
 requestAnimationFrame(loop);
+
+document.querySelectorAll('.levelBtn').forEach(function(b){ b.addEventListener('click',function(){ selectedLevel=parseInt(b.dataset.level,10)||1; updateLevelUI(); document.getElementById('startBtn').click(); }); });
+updateLevelUI();
+if(_qs.has('level')){ setTimeout(function(){ document.getElementById('startBtn').click(); },350); }
 
 /* Preview lineup (local only): ?preview=badguys */
 if(new URLSearchParams(location.search).get('preview')==='badguys'){
