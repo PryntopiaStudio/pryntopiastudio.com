@@ -126,6 +126,8 @@
       .ad-box button.btn{cursor:pointer;font-family:inherit}
       .ad-box button.btn[disabled]{opacity:.45;cursor:wait}
       .ad-count{font-family:'Space Mono',monospace;color:#f4ad1d}
+      .lock-input{font-size:28px;letter-spacing:.4em;text-align:center;width:180px;padding:10px;background:#000;color:#fff;border:2px solid #fff;font-family:'Space Mono',monospace}
+      .lock-err{color:#e8232a;font-weight:700;min-height:24px}
     </style>
   </head>
   <body>
@@ -176,7 +178,7 @@
             <h3>Family Rescue</h3>
             <p>Squad up and bring the family home. Tactical rescue action from Pryntopia Studio.</p>
             <div class="btns">
-              <a class="btn play" href="https://muse.ai/s/family-rescue-jc6xuxxfexzdxlz/Wvx_lHa3q6xxmK4eUUrcBV_ev7xNVkC9bOFwyAtb-0w">&#9654; Play</a>
+              <a class="btn play locked" href="#" data-locked="dzAtYnRBeXdGT2I5Q2tWTng3dmVfVkJjclVVZTRLbXh4NnEzYUhsX3h2Vy96bHhkenhlZnh4dXg2Y2otZXVjc2VyLXlsaW1hZi9zL2lhLmVzdW0vLzpzcHR0aA==" data-game="Family Rescue">&#128274; Play</a>
             </div>
           </div>
           <div class="card">
@@ -197,7 +199,7 @@
             <h3>Spirit of the Eagle</h3>
             <p>Take flight on a journey of strength, survival, and legend.</p>
             <div class="btns">
-              <a class="btn play" href="https://muse.ai/s/eagle-force-american-eagles-xlb6xuxxfs4oxtxh/tz53yr5AxXMDFU2eeD80hofjnhavwa5nkDpBF1rvSG8">&#9654; Play</a>
+              <a class="btn play locked" href="#" data-locked="OEdTdnIxRkJwRGtuNWF3dmFobmpmb2gwOERlZTJVRkRNWHhBNXJ5MzV6dC9oeHR4bzRzZnh4dXg2Ymx4LXNlbGdhZS1uYWNpcmVtYS1lY3JvZi1lbGdhZS9zL2lhLmVzdW0vLzpzcHR0aA==" data-game="Spirit of the Eagle">&#128274; Play</a>
             </div>
           </div>
           <div class="card">
@@ -238,7 +240,7 @@
             <h3>Bunk Bed Bros</h3>
             <p>Army and Jr brawl through the neighborhood in this two-player beat-'em-up.</p>
             <div class="btns">
-              <a class="btn play" href="https://muse.ai/s/bunk-bed-bros-xqxk6xrxsxn4xfyxgxk/goC7i8LI3TfTWZtaBQRZTWFmyKma8Fw-D6yx-pGMomY">&#9654; Play</a>
+              <a class="btn play locked" href="#" data-locked="WW1vTUdwLXh5NkQtd0Y4YW1LeW1GV1RaUlFCYXRaV1RmVDNJTDhpN0NvZy9reGd4eWZ4NG54c3hyeDZreHF4LXNvcmItZGViLWtudWIvcy9pYS5lc3VtLy86c3B0dGg=" data-game="Bunk Bed Bros">&#128274; Play</a>
             </div>
           </div>
           <div class="card">
@@ -249,7 +251,7 @@
             <h3>EXIT 15: The Alien War</h3>
             <p>Run-and-gun through the alien occupation. Six stages, four guns, no mercy.</p>
             <div class="btns">
-              <a class="btn play" href="https://muse.ai/s/exit-15-the-alien-war-xpx06xsnmwxxxu7xl/-oyu6G8MkN3MQXJew5RgHGuKMXo5n4rSH0Zu3tZqB1M">&#9654; Play</a>
+              <a class="btn play locked" href="#" data-locked="TTFCcVp0M3VaMEhTcjRuNW9YTUt1R0hnUjV3ZUpYUU0zTmtNOEc2dXlvLS9seDd1eHh4d21uc3g2MHhweC1yYXctbmVpbGEtZWh0LTUxLXRpeGUvcy9pYS5lc3VtLy86c3B0dGg=" data-game="EXIT 15: The Alien War">&#128274; Play</a>
             </div>
           </div>
           <div class="card">
@@ -260,7 +262,7 @@
             <h3>The Adventures of Prince Pluto</h3>
             <p>Help Prince Pluto win back his crown in this storybook adventure.</p>
             <div class="btns">
-              <a class="btn play" href="https://muse.ai/s/the-adventures-of-prince-pluto-as6xu6refxp5u/5FrnEbXFMzI4ZP9mqSp4fIneddgqAHG55Pz-hi-Q8GQ">&#9654; Play</a>
+              <a class="btn play locked" href="#" data-locked="UUc4US1paC16UDU1R0hBcWdkZGVuSWY0cFNxbTlQWjRJek1GWGJFbnJGNS91NXB4ZmVyNnV4NnNhLW90dWxwLWVjbmlycC1mby1zZXJ1dG5ldmRhLWVodC9zL2lhLmVzdW0vLzpzcHR0aA==" data-game="The Adventures of Prince Pluto">&#128274; Play</a>
             </div>
           </div>
           <div class="card">
@@ -405,8 +407,52 @@ window.PRYN_ADS = {
     markShown();
   }
 
+
+  /* Code gate: only 6 public games play free. Others need Coach's code.
+     Code is checked by SHA-256 hash only - the code itself is not in this page.
+     Locked game URLs are encoded, not sitting in plain hrefs. */
+  var LOCK_HASH = "f1ee529ef49111208f1c1646c53c8c311c9f093fd7891c1b46d77e98210b018d";
+  function unlocked(){ try{ return localStorage.getItem('prynArcadeUnlock')===LOCK_HASH; }catch(e){ return false; } }
+  function decodeUrl(x){ try{ return atob(x).split('').reverse().join(''); }catch(e){ return ''; } }
+  async function sha256(t){
+    var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+    return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
+  }
+  function showGate(gameName, url){
+    var ov=document.createElement('div'); ov.className='ad-overlay'; ov.setAttribute('role','dialog');
+    ov.setAttribute('aria-label','Code required');
+    ov.innerHTML='<div class="ad-box"><p class="ad-label">Pryntopia Studio</p><h2>&#128274; '+gameName+'</h2>'+
+      '<p>This one is still being worked on. Enter the code to play.</p>'+
+      '<p><input class="lock-input" type="password" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="Access code" /></p>'+
+      '<p class="lock-err"></p>'+
+      '<div class="btns"><button type="button" class="btn play lock-go">&#9654; Unlock &amp; Play</button>'+
+      '<button type="button" class="btn lock-menu">MAIN MENU</button></div></div>';
+    document.body.appendChild(ov);
+    var input=ov.querySelector('.lock-input'), err=ov.querySelector('.lock-err');
+    input.focus();
+    async function attempt(){
+      var code=input.value.trim(); if(!code){ err.textContent='Enter the code.'; return; }
+      var h; try{ h=await sha256(code); }catch(e){ err.textContent='Could not check the code on this browser.'; return; }
+      if(h===LOCK_HASH){
+        try{ localStorage.setItem('prynArcadeUnlock', LOCK_HASH); }catch(e){}
+        ov.remove(); location.href=url;
+      } else { err.textContent='Wrong code.'; input.value=''; input.focus(); }
+    }
+    ov.querySelector('.lock-go').addEventListener('click', attempt);
+    input.addEventListener('keydown', function(e){ if(e.key==='Enter') attempt(); });
+    ov.querySelector('.lock-menu').addEventListener('click', function(){ ov.remove(); window.scrollTo({top:0,behavior:'smooth'}); });
+  }
+  document.querySelectorAll('a.btn.play.locked').forEach(function(a){
+    a.addEventListener('click', function(ev){
+      ev.preventDefault();
+      var url=decodeUrl(a.getAttribute('data-locked'));
+      if(unlocked()){ location.href=url; return; }
+      showGate(a.getAttribute('data-game')||'Locked game', url);
+    });
+  });
+
   /* Pre-game: intercept Play buttons only (never Download, never Concepts). */
-  document.querySelectorAll('a.btn.play').forEach(function(a){
+  document.querySelectorAll('a.btn.play:not(.locked)').forEach(function(a){
     a.addEventListener('click', function(ev){
       if(capped()) return; /* played recently: go straight in */
       ev.preventDefault();
