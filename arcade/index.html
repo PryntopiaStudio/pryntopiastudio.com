@@ -111,6 +111,21 @@
         .section-head h2 { font-size: 30px; }
         header.site .brand img { height: 60px; }
       }
+
+      /* Arcade ads: house ads until AdSense IDs are filled in PRYN_ADS below */
+      .ad-slot{border:1px solid #2b2b2b;margin:0 0 28px;padding:14px 18px;text-align:center;background:#0a0a0a}
+      .ad-label{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#a3a3a3;margin:0 0 8px}
+      .ad-slot h3{margin:0 0 6px;font-size:22px}
+      .ad-slot p{color:#e9e9e9;margin:0 0 12px;line-height:1.55}
+      .ad-slot .btn{background:#e8232a;border-color:#e8232a;color:#fff}
+      .ad-overlay{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
+      .ad-box{max-width:520px;width:100%;border:2px solid #fff;background:#000;padding:28px 24px;text-align:center}
+      .ad-box h2{margin:0 0 8px;font-size:30px}
+      .ad-box p{color:#e9e9e9;line-height:1.6}
+      .ad-box .btns{margin-top:18px}
+      .ad-box button.btn{cursor:pointer;font-family:inherit}
+      .ad-box button.btn[disabled]{opacity:.45;cursor:wait}
+      .ad-count{font-family:'Space Mono',monospace;color:#f4ad1d}
     </style>
   </head>
   <body>
@@ -133,7 +148,7 @@
         <div class="section-head"><h2>PLAY NOW</h2></div>
         <p class="note">Most of these play right in your browser. Exit 15: Invasion and Party Picks Play-Along are also in the App Store for iPhone and iPad.</p>
 
-        <!-- AdSense slot 1: paste the Google AdSense ad unit code here after approval. Slot stays invisible until then. Never place ads on the Sports Truth Academy cards in the Concepts section. -->
+        <div class="ad-slot" data-pryn-ad="banner-top" aria-label="Advertisement"></div>
 
         <div class="card featured">
           <div class="art banner">
@@ -271,7 +286,7 @@
           </div>
         </div>
 
-        <!-- AdSense slot 2: paste the second Google AdSense ad unit code here after approval. Slot stays invisible until then. -->
+        <div class="ad-slot" data-pryn-ad="banner-bottom" aria-label="Advertisement"></div>
       </section>
 
       <!-- ============ BOTTOM: CONCEPTS ============ -->
@@ -312,5 +327,112 @@
         </span>
       </footer>
     </div>
-  </body>
+  
+<script>
+/* ============================================================
+   PRYNTOPIA ARCADE ADS
+   TO EARN REAL AD MONEY: get approved for Google AdSense for
+   pryntopiastudio.com, then fill in adsenseClient (ca-pub-...)
+   and the slot IDs below. Until then every slot shows a house
+   ad for a live Pryntopia app. No other code change needed.
+   AdMob is for apps, not websites — web games use AdSense.
+   ============================================================ */
+window.PRYN_ADS = {
+  adsenseClient: "",        /* e.g. "ca-pub-1234567890123456" */
+  slots: { banner: "", preGame: "", postGame: "" }, /* AdSense ad-unit slot IDs */
+  preGameSeconds: 5,        /* countdown before Play unlocks */
+  minMinutesBetweenAds: 3,  /* frequency cap: never nag back-to-back */
+  houseAds: [
+    { title: "Party Picks Play-Along", text: "FREE on the App Store — Season 1 is live with 10 packs and 670 picks. Build your dream day pick by pick. Unlock all for $4.99.",
+      cta: "Get it FREE", url: "https://apps.apple.com/us/app/party-picks-play-along/id6841023980" },
+    { title: "Pluto's Bubble Blitz", text: "FREE on the App Store — pop your way through fast, colorful bubble boards with PLUTO and the crew.",
+      cta: "Get it FREE", url: "https://apps.apple.com/app/id6843146002" },
+    { title: "Exit 15: Invasion", text: "The first Pryntopia game, full version on iPhone and iPad. SWIFT leads the fight in Kearny, NJ.",
+      cta: "Download on the App Store", url: "https://apps.apple.com/app/id6838859391" }
+  ]
+};
+(function(){
+  var cfg = window.PRYN_ADS, idx = Math.floor(Math.random()*cfg.houseAds.length);
+  function nextHouse(){ var a = cfg.houseAds[idx % cfg.houseAds.length]; idx++; return a; }
+  function houseHTML(a){
+    return '<p class="ad-label">From Pryntopia Studio</p><h3>'+a.title+'</h3><p>'+a.text+'</p>'+
+      '<a class="btn" href="'+a.url+'" target="_blank" rel="noopener">'+a.cta+'</a>';
+  }
+  function fillSlot(el, slotId){
+    if(cfg.adsenseClient && slotId){
+      el.innerHTML = '<p class="ad-label">Ad</p><ins class="adsbygoogle" style="display:block" data-ad-client="'+
+        cfg.adsenseClient+'" data-ad-slot="'+slotId+'" data-ad-format="auto" data-full-width-responsive="true"></ins>';
+      try{ (window.adsbygoogle = window.adsbygoogle || []).push({}); }catch(e){}
+    } else { el.innerHTML = houseHTML(nextHouse()); }
+  }
+  if(cfg.adsenseClient){
+    var sc=document.createElement('script'); sc.async=true; sc.crossOrigin='anonymous';
+    sc.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+cfg.adsenseClient;
+    document.head.appendChild(sc);
+  }
+  document.querySelectorAll('[data-pryn-ad]').forEach(function(el){ fillSlot(el, cfg.slots.banner); });
+
+  function capped(){
+    var last = +sessionStorage.getItem('prynLastAd') || 0;
+    return (Date.now()-last) < cfg.minMinutesBetweenAds*60000;
+  }
+  function markShown(){ sessionStorage.setItem('prynLastAd', String(Date.now())); }
+
+  function showInterstitial(kind, gameName, onContinue){
+    var ov=document.createElement('div'); ov.className='ad-overlay'; ov.setAttribute('role','dialog');
+    ov.setAttribute('aria-label', kind==='pre' ? 'Ad before your game' : 'Ad after your game');
+    var secs = kind==='pre' ? cfg.preGameSeconds : 0;
+    ov.innerHTML = '<div class="ad-box"><div class="ad-body"></div>'+
+      (kind==='pre' ? '<p class="ad-count"></p>' : '')+
+      '<div class="btns"><button type="button" class="btn play ad-continue"></button>'+
+      '<button type="button" class="btn ad-menu">MAIN MENU</button></div></div>';
+    document.body.appendChild(ov);
+    fillSlot(ov.querySelector('.ad-body'), kind==='pre' ? cfg.slots.preGame : cfg.slots.postGame);
+    var btn=ov.querySelector('.ad-continue'), count=ov.querySelector('.ad-count');
+    function label(){ btn.textContent = kind==='pre' ? ('▶ Play '+gameName) : 'Back to the Arcade'; }
+    label();
+    if(secs>0){
+      btn.disabled=true;
+      var tick=function(){ count.textContent='Your game starts in '+secs+'…'; };
+      tick();
+      var iv=setInterval(function(){ secs--; if(secs<=0){ clearInterval(iv); count.textContent=''; btn.disabled=false; btn.focus(); } else tick(); },1000);
+    }
+    btn.addEventListener('click', function(){ ov.remove(); if(onContinue) onContinue(); });
+    ov.querySelector('.ad-menu').addEventListener('click', function(){
+      ov.remove(); sessionStorage.removeItem('prynPlayed');
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+    markShown();
+  }
+
+  /* Pre-game: intercept Play buttons only (never Download, never Concepts). */
+  document.querySelectorAll('a.btn.play').forEach(function(a){
+    a.addEventListener('click', function(ev){
+      if(capped()) return; /* played recently: go straight in */
+      ev.preventDefault();
+      var card=a.closest('.card'), name=card&&card.querySelector('h3')?card.querySelector('h3').textContent.trim():'';
+      var url=a.href, newTab=a.target==='_blank';
+      showInterstitial('pre', name, function(){
+        sessionStorage.setItem('prynPlayed', JSON.stringify({name:name, at:Date.now()}));
+        if(newTab) window.open(url,'_blank','noopener'); else location.href=url;
+      });
+    });
+  });
+
+  /* Post-game: games run on other pages, so show this when the
+     player comes back to the Arcade after playing 30s+. */
+  function maybePostGame(){
+    var raw=sessionStorage.getItem('prynPlayed'); if(!raw) return;
+    var played; try{ played=JSON.parse(raw); }catch(e){ return; }
+    if(Date.now()-played.at < 30000) return;
+    sessionStorage.removeItem('prynPlayed');
+    if(capped()) return;
+    showInterstitial('post', played.name, null);
+  }
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) maybePostGame(); });
+  window.addEventListener('focus', maybePostGame);
+  maybePostGame();
+})();
+</script>
+</body>
 </html>
