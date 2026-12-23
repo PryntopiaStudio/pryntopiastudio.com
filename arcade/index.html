@@ -1,7 +1,9 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
+    <meta name="google-adsense-account" content="ca-pub-4445900007316562">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4445900007316562" crossorigin="anonymous"></script>
+<meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <meta name="description" content="Play Pryntopia Studio games right in your browser — Exit 15: Invasion, Party Picks Play-Along, Family Rescue, Bubble Blitz, Spirit of the Eagle, STA: Kart, and STA: Hold the Line." />
@@ -367,7 +369,7 @@
    AdMob is for apps, not websites — web games use AdSense.
    ============================================================ */
 window.PRYN_ADS = {
-  adsenseClient: "",        /* e.g. "ca-pub-1234567890123456" */
+  adsenseClient: "ca-pub-4445900007316562",        /* e.g. "ca-pub-1234567890123456" */
   slots: { banner: "", preGame: "", postGame: "" }, /* AdSense ad-unit slot IDs */
   preGameSeconds: 5,        /* countdown before Play unlocks */
   minMinutesBetweenAds: 3,  /* frequency cap: never nag back-to-back */
@@ -394,7 +396,7 @@ window.PRYN_ADS = {
       try{ (window.adsbygoogle = window.adsbygoogle || []).push({}); }catch(e){}
     } else { el.innerHTML = houseHTML(nextHouse()); }
   }
-  if(cfg.adsenseClient){
+  if(cfg.adsenseClient && !document.querySelector('script[src*="adsbygoogle.js"]')){
     var sc=document.createElement('script'); sc.async=true; sc.crossOrigin='anonymous';
     sc.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+cfg.adsenseClient;
     document.head.appendChild(sc);
