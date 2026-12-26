@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <style id="prynIntroCritical">html,body{background:#000!important}body>*:not(#prynIntro){visibility:hidden!important}body.prynIntroDone>*:not(#prynIntro){visibility:visible!important}</style>
-<!-- Cache fix 20261226-1: GitHub Pages sends fixed max-age=600 and allows no custom headers.
+<!-- Cache fix 20261226-3: GitHub Pages sends fixed max-age=600 and allows no custom headers.
      On EVERY site update, bump this version AND /version.json together so returning
      visitors auto-reload the fresh page instead of a cached copy. -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <script>
-(function(){var V="20261226-1";
+(function(){var V="20261226-3";
 window.addEventListener("pageshow",function(e){if(e.persisted)location.reload();});
 if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});}
 if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});}).catch(function(){});}
@@ -31,14 +31,15 @@ if(d&&d.v&&d.v!==V&&sessionStorage.getItem("psv")!==d.v){sessionStorage.setItem(
     --line:#2c3568; --text:#f4f6ff; --muted:#9aa6d8;
     --cyan:#00d4ff; --magenta:#ff2e9a; --yellow:#ffd60a; --lime:#7bf11d;
     --safe-b:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    --safe-t:max(env(safe-area-inset-top,0px), var(--top-padding,0px));
     /* Estimated board height, used only to cap its width. The board's real
        height comes from flexing into whatever space is left under the
        header, all the way down to the safe-area padding, so the whole
        screen always fits with no scroll and nothing cut off at the
        bottom. svh (small viewport) is the height with browser/host
        chrome showing — never taller than what Pedro can actually see. */
-    --board-h:calc(100vh - 98px - var(--safe-b));
-    --board-h:calc(100svh - 98px - var(--safe-b));
+    --board-h:calc(100dvh - 98px - var(--safe-t) - var(--safe-b));
+    --board-h:calc(100dvh - 98px - var(--safe-t) - var(--safe-b));
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0;height:100%}
@@ -49,13 +50,13 @@ if(d&&d.v&&d.v!==V&&sessionStorage.getItem("psv")!==d.v){sessionStorage.setItem(
       radial-gradient(circle at 90% 12%, rgba(255,46,154,.14), transparent 40%),
       radial-gradient(circle at 50% 110%, rgba(255,214,10,.10), transparent 45%),
       var(--ink);
-    color:var(--text); height:100vh; height:100svh; overflow:hidden;
+    color:var(--text); height:100vh; height:100dvh; overflow:hidden; position:fixed; inset:0;
   }
   body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
     background-image:radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.4px);
     background-size:14px 14px;}
   .wrap{position:relative;margin:0 auto;height:100%;display:flex;flex-direction:column;
-    padding:10px 8px calc(6px + var(--safe-b))}
+    padding:calc(10px + var(--safe-t)) 8px calc(4px + var(--safe-b))}
   .cmyk{height:6px;border-radius:3px;overflow:hidden;display:flex;margin:0 auto 10px;width:100%;max-width:1100px;flex:none}
   .cmyk i{flex:1}.cmyk i:nth-child(1){background:var(--cyan)}.cmyk i:nth-child(2){background:var(--magenta)}
   .cmyk i:nth-child(3){background:var(--yellow)}.cmyk i:nth-child(4){background:#222}
@@ -83,7 +84,7 @@ if(d&&d.v&&d.v!==V&&sessionStorage.getItem("psv")!==d.v){sessionStorage.setItem(
   /* No side rail: the board owns the full width. Score/level/lines ride
      as one slim translucent pill over its top-left corner, so the
      playfield keeps every pixel of its stretched size. */
-  .stage{position:relative;width:fit-content;max-width:100%;margin:0 auto;
+  .stage{position:relative;width:100%;max-width:100%;margin:0 auto;
     flex:1;min-height:0;
     display:flex;flex-direction:column;align-items:center;gap:10px}
   .box{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
@@ -119,9 +120,6 @@ if(d&&d.v&&d.v!==V&&sessionStorage.getItem("psv")!==d.v){sessionStorage.setItem(
     border-radius:18px;overflow:hidden;
     border:3px solid var(--line);box-shadow:0 18px 44px rgba(0,0,0,.55), inset 0 0 0 2px rgba(0,0,0,.5);
     background:#0d1230;touch-action:none;user-select:none;-webkit-user-select:none}
-  .level-logo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
-  .level-logo img{height:min(92%,88vw);max-width:94%;aspect-ratio:1;object-fit:cover;border-radius:22%;opacity:.55;
-    filter:saturate(.95);transition:opacity .4s ease}
   .board-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,13,28,.38),rgba(10,13,28,.55));pointer-events:none}
   #board{position:absolute;inset:0;width:100%;height:100%;display:block}
   .overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -163,9 +161,9 @@ if(d&&d.v&&d.v!==V&&sessionStorage.getItem("psv")!==d.v){sessionStorage.setItem(
        to just above the safe-area padding. The board flexes into the
        leftover height (svh-based, so host chrome can't push the bottom
        off screen). */
-    :root{--board-h:calc(100vh - 96px - var(--safe-b));
-          --board-h:calc(100svh - 96px - var(--safe-b))}
-    .wrap{padding:8px 4px calc(6px + var(--safe-b))}
+    :root{--board-h:calc(100dvh - 96px - var(--safe-t) - var(--safe-b));
+          --board-h:calc(100dvh - 96px - var(--safe-t) - var(--safe-b))}
+    .wrap{padding:calc(8px + var(--safe-t)) 4px calc(4px + var(--safe-b))}
     header{gap:8px}
     /* Title stacks so NEXT fits between it and the settings/pause pair. */
     .wordmark{font-size:16px;letter-spacing:.12em;line-height:1.08}
@@ -230,7 +228,6 @@ if(d&&d.v&&d.v!==V&&sessionStorage.getItem("psv")!==d.v){sessionStorage.setItem(
 
     <div class="board-area">
       <div class="board-wrap" id="boardWrap">
-        <div class="level-logo" aria-hidden="true"><img id="levelLogo" alt=""></div>
         <div class="board-shade"></div>
         <canvas id="board" aria-label="Stack Blitz playfield, 10 wide by 20 tall"></canvas>
         <div class="stats" id="stats" aria-label="Score, level and lines">
@@ -271,8 +268,6 @@ if(d&&d.v&&d.v!==V&&sessionStorage.getItem("psv")!==d.v){sessionStorage.setItem(
   </div>
 </div>
 <img class="pmark" src="../assets/pryntopia-p-mark-white.png" alt="Pryntopia Studio mark">
-
-<script src="level-logos.js?v=20261226-1"></script>
 <script>
 (function(){
 "use strict";
@@ -288,16 +283,6 @@ var SHAPES={
 };
 var TYPES=Object.keys(SHAPES);
 var GRAVITY=[750,680,610,540,470,400,340,280,230,185,150,120,100,85,70,60];
-/* One APP logo per level (never a game), perfectly straight and centered
-   faint behind the playfield. Level N shows LEVEL_LOGOS[(N-1) % length]. */
-var LEVEL_LOGOS=["pryntranslate","prynplan","data-hush","coach-organizer","kjv-bible",
-           "play-designer","pryntwin","party-picks","sleep-shelf","danzora","sta"];
-var levelLogo=document.getElementById("levelLogo");
-function setLevelLogo(lvl){
-  var name=LEVEL_LOGOS[(lvl-1)%LEVEL_LOGOS.length];
-  var src=(window.STACK_LEVEL_LOGOS||{})[name];
-  if(src&&levelLogo.getAttribute("src")!==src) levelLogo.src=src;
-}
 var boardCv=document.getElementById("board"), bctx=boardCv.getContext("2d");
 var nextCvs=[].slice.call(document.querySelectorAll(".nextCanvas"));
 var overlay=document.getElementById("overlay");
@@ -387,7 +372,7 @@ function lockPiece(){
     if(combo>0) pts+=50*combo;
     score+=pts*level; lines+=clearRows.length;
     var newLevel=Math.floor(lines/10)+1;
-    if(newLevel>level){ level=newLevel; setLevelLogo(level); say("Level "+level+" — faster!"); }
+    if(newLevel>level){ level=newLevel; say("Level "+level+" — faster!"); }
     else say(["","Nice!","Double!","Triple!","FOUR LINES!"][clearRows.length] + (combo>0?" Combo x"+(combo+1)+"!":""));
     cheer(); sfx(clearRows.length===4?880:620,.16,"triangle",.12);
     if(clearRows.length===4) setTimeout(function(){sfx(1174,.2,"triangle",.12);},110);
@@ -490,7 +475,7 @@ function drawSide(){
 function reset(){
   grid=emptyGrid(); bag=[]; queue=[];
   score=0; lines=0; level=1; combo=-1; b2b=false; clearRows=[];
-  setLevelLogo(level);
+  
   while(queue.length<4) queue.push(nextType());
   updateStats(); spawnNext(); draw();
 }
@@ -600,7 +585,7 @@ function sfx(freq,dur,type,vol){
 /* Web build: songs ship as base64 JS (site push is text-only), loaded
    lazily so they never block the intro/start screen. Sabretooth
    preloads right after load; Epic Bounce Drop follows in background. */
-var TRACK_FILES=["music-sabretooth.js?v=20261226-1","music-epic-bounce-drop.js?v=20261226-1"];
+var TRACK_FILES=["music-sabretooth.js?v=20261226-3","music-epic-bounce-drop.js?v=20261226-3"];
 var TRACKS=[null,null];
 var trackLoading=[false,false];
 function loadTrack(i,cb){
@@ -811,9 +796,9 @@ updatePauseBtn();
 resizeBoard(); drawSide();
 })();
 </script>
-<script src="blocks-purchases.js?v=20261226-1"></script>
-<script src="blocks-ads.js?v=20261226-1"></script>
-<script src="brand-splash.js?v=20261226-1"></script>
-<script src="rate-us.js?v=20261226-1"></script>
+<script src="blocks-purchases.js?v=20261226-3"></script>
+<script src="blocks-ads.js?v=20261226-3"></script>
+<script src="brand-splash.js?v=20261226-3"></script>
+<script src="rate-us.js?v=20261226-3"></script>
 </body>
 </html>
