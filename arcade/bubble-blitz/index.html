@@ -5,14 +5,14 @@
 <style id="prynIntroCritical">html,body{background:#000!important}body>*:not(#prynIntro){visibility:hidden!important}body.prynIntroDone>*:not(#prynIntro){visibility:visible!important}</style>
 
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
-<!-- Cache fix 20261225-3: GitHub Pages sends fixed max-age=600 and allows no custom headers.
+<!-- Cache fix 20261225-5: GitHub Pages sends fixed max-age=600 and allows no custom headers.
      On EVERY site update, bump this version AND /version.json together so returning
      visitors auto-reload the fresh page instead of a cached copy. -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <script>
-(function(){var V="20261225-3";
+(function(){var V="20261225-5";
 window.addEventListener("pageshow",function(e){if(e.persisted)location.reload();});
 if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});}
 if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});}).catch(function(){});}
@@ -29,7 +29,7 @@ if(d&&d.v&&d.v!==V&&sessionStorage.getItem("psv")!==d.v){sessionStorage.setItem(
     <link rel="icon" href="data:," />
     <title>Bubble Blitz</title>
     
-  <link rel="stylesheet" crossorigin href="./assets/index-de8sp4ae.css?v=20261225-3"><script type="module" crossorigin src="./assets/index-jzpqsas9.js?v=20261225-3"></script></head>
+  <link rel="stylesheet" crossorigin href="./assets/index-de8sp4ae.css?v=20261225-5"><script type="module" crossorigin src="./assets/index-jzpqsas9.js?v=20261225-5"></script></head>
   <body>
 <!-- Pryntopia uniform game intro: studio EST. 2025, then game logo copyright -->
 <div id="prynIntro" role="button" aria-label="Pryntopia Studio" style="position:fixed;inset:0;z-index:9999;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom));box-sizing:border-box;overflow:hidden;cursor:pointer">
