@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <style id="prynIntroCritical">html,body{background:#000!important}body>*:not(#prynIntro){visibility:hidden!important}body.prynIntroDone>*:not(#prynIntro){visibility:visible!important}</style>
-<!-- Cache fix 20261226-8: GitHub Pages sends fixed max-age=600 and allows no custom headers.
+<!-- Cache fix 20261226-14: GitHub Pages sends fixed max-age=600 and allows no custom headers.
      On EVERY site update, bump this version AND /version.json together so returning
      visitors auto-reload the fresh page instead of a cached copy. -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <script>
-(function(){var V="20261226-8";
+(function(){var V="20261226-14";
 window.addEventListener("pageshow",function(e){if(e.persisted)location.reload();});
 if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});}
 if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});}).catch(function(){});}
@@ -244,7 +244,7 @@ if(d&&d.v&&d.v!==V&&sessionStorage.getItem("psv")!==d.v){sessionStorage.setItem(
           <p>Clear lines, chase the four-line clear, don’t top out.</p>
           <button class="big-btn" id="startBtn">▶ PLAY</button>
           <button class="music-btn" id="startMusicBtn" aria-pressed="true">♪ MUSIC: ON</button>
-          <p id="startMusicHint">Sabretooth, then Epic Bounce Drop — starts when you tap PLAY.</p>
+          <p id="startMusicHint">Music starts when you tap PLAY.</p>
         </div>
         <div class="music-toast" id="musicToast" hidden></div>
       </div>
@@ -262,7 +262,7 @@ if(d&&d.v&&d.v!==V&&sessionStorage.getItem("psv")!==d.v){sessionStorage.setItem(
       <li>Tap to spin</li>
       <li>Drag down to ease it down</li>
       <li>Flick down to drop it hard</li>
-      <li>Music (Sabretooth, then Epic Bounce Drop) starts when you tap PLAY. The ♪ MUSIC button on the start screen and in the pause menu turns it on or off — however you leave it, that’s how it stays next time you open the game. ❚❚ pauses the game and the music together; resume brings both back. Volume is your phone’s volume — check the silent switch too.</li>
+      <li>Music starts when you tap PLAY. The ♪ MUSIC button on the start screen and in the pause menu turns it on or off — however you leave it, that’s how it stays next time you open the game. ❚❚ pauses the game and the music together; resume brings both back. Volume is your phone’s volume — check the silent switch too.</li>
     </ul>
     <h3>ADS</h3><ul><li>An ad may show after a game ends — never when the app opens.</li></ul>
     <button class="big-btn" id="removeAdsBtn">REMOVE ADS — $2.99</button>
@@ -273,7 +273,7 @@ if(d&&d.v&&d.v!==V&&sessionStorage.getItem("psv")!==d.v){sessionStorage.setItem(
 </div>
 <img class="pmark" src="../assets/pryntopia-p-mark-white.png" alt="Pryntopia Studio mark">
 
-<script src="level-logos.js?v=20261226-8"></script>
+<script src="level-logos.js?v=20261226-14"></script>
 <script>
 (function(){
 "use strict";
@@ -603,15 +603,14 @@ function sfx(freq,dur,type,vol){
   g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+dur);
   o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime+dur);
 }
-/* Pedro's two songs, alternating on loop: Sabretooth, then Epic
-   Bounce Drop, then back to Sabretooth, forever. Pausing keeps the
-   spot in the song; unpausing picks up right where it left off. */
+/* Songs rotate on loop. Pausing keeps the spot in the song;
+   unpausing picks up right where it left off. */
 /* Web build: songs ship as base64 JS (site push is text-only), loaded
-   lazily so they never block the intro/start screen. Sabretooth
-   preloads right after load; Epic Bounce Drop follows in background. */
-var TRACK_FILES=["music-sabretooth.js?v=20261226-8","music-epic-bounce-drop.js?v=20261226-8"];
-var TRACKS=[null,null];
-var trackLoading=[false,false];
+   lazily so they never block the intro/start screen. The first
+   preloads right after load; the rest follow in background. */
+var TRACK_FILES=["music-sabretooth.js?v=20261226-14","music-epic-bounce-drop.js?v=20261226-14","music-level-headed.js?v=20261226-14","music-neon-pulse.js?v=20261226-14","music-streetfire.js?v=20261226-14","music-dramatic-house.js?v=20261226-14","music-desionary.js?v=20261226-14"];
+var TRACKS=[null,null,null,null,null,null,null];
+var trackLoading=[false,false,false,false,false,false,false];
 function loadTrack(i,cb){
   if(TRACKS[i]){ if(cb)cb(); return; }
   if(window.STACK_TRACKS&&window.STACK_TRACKS[i]){ TRACKS[i]=window.STACK_TRACKS[i]; if(cb)cb(); return; }
@@ -636,7 +635,7 @@ musicAudio.addEventListener("ended",function(){
   trackI=(trackI+1)%TRACKS.length;
   if(musicOn&&!musicPaused) playMusic();
 });
-setTimeout(function(){ loadTrack(0,function(){ setTimeout(function(){loadTrack(1);},4000); }); },600);
+setTimeout(function(){ (function preload(i){ if(i>=TRACK_FILES.length) return; loadTrack(i,function(){ setTimeout(function(){preload(i+1);},2000); }); })(0); },600);
 musicAudio.addEventListener("playing",function(){ hideMusicToast(); });
 musicAudio.addEventListener("error",function(){
   musicOn=false;
@@ -730,7 +729,7 @@ function updatePauseBtn(){
   var startHint=document.getElementById("startMusicHint");
   if(startHint) startHint.textContent=musicPaused
     ? "Music is paused and stays that way until you tap MUSIC above."
-    : "Sabretooth, then Epic Bounce Drop — starts when you tap PLAY.";
+    : "Music starts when you tap PLAY.";
 }
 function setMusicPaused(paused){
   musicPaused=paused; saveMusicPref();
@@ -820,9 +819,9 @@ updatePauseBtn();
 resizeBoard(); drawSide();
 })();
 </script>
-<script src="blocks-purchases.js?v=20261226-8"></script>
-<script src="blocks-ads.js?v=20261226-8"></script>
-<script src="brand-splash.js?v=20261226-8"></script>
-<script src="rate-us.js?v=20261226-8"></script>
+<script src="blocks-purchases.js?v=20261226-14"></script>
+<script src="blocks-ads.js?v=20261226-14"></script>
+<script src="brand-splash.js?v=20261226-14"></script>
+<script src="rate-us.js?v=20261226-14"></script>
 </body>
 </html>
