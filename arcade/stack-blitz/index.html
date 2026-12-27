@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <style id="prynIntroCritical">html,body{background:#000!important}body>*:not(#prynIntro){visibility:hidden!important}body.prynIntroDone>*:not(#prynIntro){visibility:visible!important}</style>
-<!-- Cache fix 20261226-4: GitHub Pages sends fixed max-age=600 and allows no custom headers.
+<!-- Cache fix 20261226-5: GitHub Pages sends fixed max-age=600 and allows no custom headers.
      On EVERY site update, bump this version AND /version.json together so returning
      visitors auto-reload the fresh page instead of a cached copy. -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <script>
-(function(){var V="20261226-4";
+(function(){var V="20261226-5";
 window.addEventListener("pageshow",function(e){if(e.persisted)location.reload();});
 if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});}
 if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});}).catch(function(){});}
@@ -273,7 +273,7 @@ if(d&&d.v&&d.v!==V&&sessionStorage.getItem("psv")!==d.v){sessionStorage.setItem(
 </div>
 <img class="pmark" src="../assets/pryntopia-p-mark-white.png" alt="Pryntopia Studio mark">
 
-<script src="level-logos.js?v=20261226-4"></script>
+<script src="level-logos.js?v=20261226-5"></script>
 <script>
 (function(){
 "use strict";
@@ -303,13 +303,9 @@ function showLevelLogo(idx){
   levelLogo.dataset.logo=name;
 }
 function setLevelLogo(lvl){ showLevelLogo(lvl-1); }
-/* Cross-promo rotation (Pedro): the background app logo also cycles
-   through the same LEVEL_LOGOS order every 20 seconds during gameplay,
-   starting with PrynTranslate at level 1; a level-up jumps straight to
-   that level's logo and the 20s cycle continues from there. */
-setInterval(function(){
-  if(state==="playing"||state==="clearing") showLevelLogo(levelLogoIdx+1);
-},20000);
+/* Cross-promo rotation (Pedro, same as Bubble Blitz): per-level only,
+   no timer — level N shows LEVEL_LOGOS[(N-1) % length], starting with
+   PrynTranslate at level 1. */
 var boardCv=document.getElementById("board"), bctx=boardCv.getContext("2d");
 var nextCvs=[].slice.call(document.querySelectorAll(".nextCanvas"));
 var overlay=document.getElementById("overlay");
@@ -612,7 +608,7 @@ function sfx(freq,dur,type,vol){
 /* Web build: songs ship as base64 JS (site push is text-only), loaded
    lazily so they never block the intro/start screen. Sabretooth
    preloads right after load; Epic Bounce Drop follows in background. */
-var TRACK_FILES=["music-sabretooth.js?v=20261226-4","music-epic-bounce-drop.js?v=20261226-4"];
+var TRACK_FILES=["music-sabretooth.js?v=20261226-5","music-epic-bounce-drop.js?v=20261226-5"];
 var TRACKS=[null,null];
 var trackLoading=[false,false];
 function loadTrack(i,cb){
@@ -823,9 +819,9 @@ updatePauseBtn();
 resizeBoard(); drawSide();
 })();
 </script>
-<script src="blocks-purchases.js?v=20261226-4"></script>
-<script src="blocks-ads.js?v=20261226-4"></script>
-<script src="brand-splash.js?v=20261226-4"></script>
-<script src="rate-us.js?v=20261226-4"></script>
+<script src="blocks-purchases.js?v=20261226-5"></script>
+<script src="blocks-ads.js?v=20261226-5"></script>
+<script src="brand-splash.js?v=20261226-5"></script>
+<script src="rate-us.js?v=20261226-5"></script>
 </body>
 </html>
