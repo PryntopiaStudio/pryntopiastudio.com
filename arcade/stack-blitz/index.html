@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <style id="prynIntroCritical">html,body{background:#000!important}body>*:not(#prynIntro){visibility:hidden!important}body.prynIntroDone>*:not(#prynIntro){visibility:visible!important}</style>
-<!-- Cache fix 20261226-3: GitHub Pages sends fixed max-age=600 and allows no custom headers.
+<!-- Cache fix 20261226-4: GitHub Pages sends fixed max-age=600 and allows no custom headers.
      On EVERY site update, bump this version AND /version.json together so returning
      visitors auto-reload the fresh page instead of a cached copy. -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <script>
-(function(){var V="20261226-3";
+(function(){var V="20261226-4";
 window.addEventListener("pageshow",function(e){if(e.persisted)location.reload();});
 if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});}
 if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});}).catch(function(){});}
@@ -120,6 +120,9 @@ if(d&&d.v&&d.v!==V&&sessionStorage.getItem("psv")!==d.v){sessionStorage.setItem(
     border-radius:18px;overflow:hidden;
     border:3px solid var(--line);box-shadow:0 18px 44px rgba(0,0,0,.55), inset 0 0 0 2px rgba(0,0,0,.5);
     background:#0d1230;touch-action:none;user-select:none;-webkit-user-select:none}
+  .level-logo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+  .level-logo img{height:min(92%,88vw);max-width:94%;aspect-ratio:1;object-fit:cover;border-radius:22%;opacity:.55;
+    filter:saturate(.95);transition:opacity .4s ease}
   .board-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,13,28,.38),rgba(10,13,28,.55));pointer-events:none}
   #board{position:absolute;inset:0;width:100%;height:100%;display:block}
   .overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -228,6 +231,7 @@ if(d&&d.v&&d.v!==V&&sessionStorage.getItem("psv")!==d.v){sessionStorage.setItem(
 
     <div class="board-area">
       <div class="board-wrap" id="boardWrap">
+        <div class="level-logo" aria-hidden="true"><img id="levelLogo" alt=""></div>
         <div class="board-shade"></div>
         <canvas id="board" aria-label="Stack Blitz playfield, 10 wide by 20 tall"></canvas>
         <div class="stats" id="stats" aria-label="Score, level and lines">
@@ -268,6 +272,8 @@ if(d&&d.v&&d.v!==V&&sessionStorage.getItem("psv")!==d.v){sessionStorage.setItem(
   </div>
 </div>
 <img class="pmark" src="../assets/pryntopia-p-mark-white.png" alt="Pryntopia Studio mark">
+
+<script src="level-logos.js?v=20261226-4"></script>
 <script>
 (function(){
 "use strict";
@@ -283,6 +289,27 @@ var SHAPES={
 };
 var TYPES=Object.keys(SHAPES);
 var GRAVITY=[750,680,610,540,470,400,340,280,230,185,150,120,100,85,70,60];
+/* One APP logo per level (never a game), perfectly straight and centered
+   faint behind the playfield. Level N shows LEVEL_LOGOS[(N-1) % length]. */
+var LEVEL_LOGOS=["pryntranslate","prynplan","data-hush","coach-organizer","kjv-bible",
+           "play-designer","pryntwin","party-picks","sleep-shelf","danzora","sta"];
+var levelLogo=document.getElementById("levelLogo");
+var levelLogoIdx=0;
+function showLevelLogo(idx){
+  levelLogoIdx=((idx%LEVEL_LOGOS.length)+LEVEL_LOGOS.length)%LEVEL_LOGOS.length;
+  var name=LEVEL_LOGOS[levelLogoIdx];
+  var src=(window.STACK_LEVEL_LOGOS||{})[name];
+  if(src&&levelLogo.getAttribute("src")!==src) levelLogo.src=src;
+  levelLogo.dataset.logo=name;
+}
+function setLevelLogo(lvl){ showLevelLogo(lvl-1); }
+/* Cross-promo rotation (Pedro): the background app logo also cycles
+   through the same LEVEL_LOGOS order every 20 seconds during gameplay,
+   starting with PrynTranslate at level 1; a level-up jumps straight to
+   that level's logo and the 20s cycle continues from there. */
+setInterval(function(){
+  if(state==="playing"||state==="clearing") showLevelLogo(levelLogoIdx+1);
+},20000);
 var boardCv=document.getElementById("board"), bctx=boardCv.getContext("2d");
 var nextCvs=[].slice.call(document.querySelectorAll(".nextCanvas"));
 var overlay=document.getElementById("overlay");
@@ -372,7 +399,7 @@ function lockPiece(){
     if(combo>0) pts+=50*combo;
     score+=pts*level; lines+=clearRows.length;
     var newLevel=Math.floor(lines/10)+1;
-    if(newLevel>level){ level=newLevel; say("Level "+level+" — faster!"); }
+    if(newLevel>level){ level=newLevel; setLevelLogo(level); say("Level "+level+" — faster!"); }
     else say(["","Nice!","Double!","Triple!","FOUR LINES!"][clearRows.length] + (combo>0?" Combo x"+(combo+1)+"!":""));
     cheer(); sfx(clearRows.length===4?880:620,.16,"triangle",.12);
     if(clearRows.length===4) setTimeout(function(){sfx(1174,.2,"triangle",.12);},110);
@@ -475,7 +502,7 @@ function drawSide(){
 function reset(){
   grid=emptyGrid(); bag=[]; queue=[];
   score=0; lines=0; level=1; combo=-1; b2b=false; clearRows=[];
-  
+  setLevelLogo(level);
   while(queue.length<4) queue.push(nextType());
   updateStats(); spawnNext(); draw();
 }
@@ -585,7 +612,7 @@ function sfx(freq,dur,type,vol){
 /* Web build: songs ship as base64 JS (site push is text-only), loaded
    lazily so they never block the intro/start screen. Sabretooth
    preloads right after load; Epic Bounce Drop follows in background. */
-var TRACK_FILES=["music-sabretooth.js?v=20261226-3","music-epic-bounce-drop.js?v=20261226-3"];
+var TRACK_FILES=["music-sabretooth.js?v=20261226-4","music-epic-bounce-drop.js?v=20261226-4"];
 var TRACKS=[null,null];
 var trackLoading=[false,false];
 function loadTrack(i,cb){
@@ -796,9 +823,9 @@ updatePauseBtn();
 resizeBoard(); drawSide();
 })();
 </script>
-<script src="blocks-purchases.js?v=20261226-3"></script>
-<script src="blocks-ads.js?v=20261226-3"></script>
-<script src="brand-splash.js?v=20261226-3"></script>
-<script src="rate-us.js?v=20261226-3"></script>
+<script src="blocks-purchases.js?v=20261226-4"></script>
+<script src="blocks-ads.js?v=20261226-4"></script>
+<script src="brand-splash.js?v=20261226-4"></script>
+<script src="rate-us.js?v=20261226-4"></script>
 </body>
 </html>
