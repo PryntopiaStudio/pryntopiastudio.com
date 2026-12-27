@@ -4,14 +4,14 @@
     <meta name="google-adsense-account" content="ca-pub-4445900007316562">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4445900007316562" crossorigin="anonymous"></script>
 <meta charset="utf-8" />
-<!-- Cache fix 20261226-16: GitHub Pages sends fixed max-age=600 and allows no custom headers.
+<!-- Cache fix 20261226-17: GitHub Pages sends fixed max-age=600 and allows no custom headers.
      On EVERY site update, bump this version AND /version.json together so returning
      visitors auto-reload the fresh page instead of a cached copy. -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <script>
-(function(){var V="20261226-16";
+(function(){var V="20261226-17";
 window.addEventListener("pageshow",function(e){if(e.persisted)location.reload();});
 if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});}
 if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});}).catch(function(){});}
@@ -102,7 +102,10 @@ if(d&&d.v&&d.v!==V&&sessionStorage.getItem("psv")!==d.v){sessionStorage.setItem(
       .featured-body { display: flex; flex-direction: column; align-items: center; gap: 12px; }
       .first-tag { font-family: 'Space Mono', 'Courier New', monospace; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #f4ad1d; margin: 0; }
 
-      .bio { color:#cfcfcf; font-size:14px; line-height:1.55; } .bio strong { color:#f4ad1d; }
+      .bio { color:#cfcfcf; font-size:14px; line-height:1.55; }
+      .bio[hidden] { display:none; }
+      .bio-btn { background:#000; color:#f4ad1d; border:2px solid #f4ad1d; padding:8px 22px; font-family:inherit; font-weight:800; font-size:14px; letter-spacing:.18em; cursor:pointer; min-height:44px; }
+      .bio-btn[aria-expanded="true"] { background:#f4ad1d; color:#000; }
       .btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: auto; }
       .btn {
         display: inline-flex; align-items: center; justify-content: center;
@@ -181,7 +184,8 @@ if(d&&d.v&&d.v!==V&&sessionStorage.getItem("psv")!==d.v){sessionStorage.setItem(
             <p class="first-tag">The first game</p>
             <h3>Exit 15: Invasion</h3>
             <p>SWIFT leads the fight as the invasion hits Exit 15 in Kearny, NJ. Get the full game on iPhone and iPad.</p>
-            <p class="bio"><strong>Why it was made:</strong> Born from a simple what-if: what if the invasion landed right here, on familiar streets, and one local hero had to hold the line? It became the first Pryntopia game and the start of the Exit 15 world.</p>
+            <button type="button" class="bio-btn" aria-expanded="false">BIO</button>
+            <p class="bio" hidden>Born from a simple what-if: what if the invasion landed right here, on familiar streets, and one local hero had to hold the line? It became the first Pryntopia game and the start of the Exit 15 world.</p>
             <div class="btns">
                             <a class="btn play" href="https://muse.ai/s/kearny-alien-hunter-yu6xuxxfejexc8/AxzsU9tsecBo8_dQISSzCONbXDCPKHjW4QZM96Tk4Vo" target="_blank" rel="noopener">&#9654; Play</a>
               <a class="btn download" href="https://apps.apple.com/app/id6838859391">Download on the App Store</a>
@@ -191,13 +195,14 @@ if(d&&d.v&&d.v!==V&&sessionStorage.getItem("psv")!==d.v){sessionStorage.setItem(
 
         <div class="card featured">
           <div class="art">
-            <img class="game-art" src="assets/bubble-blitz.webp?v=20261226-16" alt="Bubble Blitz logo" />
+            <img class="game-art" src="assets/bubble-blitz.webp?v=20261226-17" alt="Bubble Blitz logo" />
           </div>
           <div class="featured-body">
             <p class="first-tag">In the App Store</p>
             <h3>Pluto's Bubble Blitz</h3>
             <p>Pop your way through fast, colorful bubble boards with the whole crew. Get the full game on iPhone and iPad.</p>
-            <p class="bio"><strong>Why it was made:</strong> Pluto deserved a game as big as his personality — bright, loud, and impossible to ignore. Bubble Blitz puts Pluto front and center, popping bubbles with the whole crew cheering him on.</p>
+            <button type="button" class="bio-btn" aria-expanded="false">BIO</button>
+            <p class="bio" hidden>Pluto deserved a game as big as his personality — bright, loud, and impossible to ignore. Bubble Blitz puts Pluto front and center, popping bubbles with the whole crew cheering him on.</p>
             <div class="btns">
               <a class="btn play" href="bubble-blitz/">&#9654; Play</a>
               <a class="btn download" href="https://apps.apple.com/app/id6843146002">Download on the App Store</a>
@@ -212,7 +217,8 @@ if(d&&d.v&&d.v!==V&&sessionStorage.getItem("psv")!==d.v){sessionStorage.setItem(
             </div>
             <h3>Stackstorm Blitz</h3>
             <p>Stack the falling blocks, clear lines, chase the four-line clear — don’t top out. App Store version coming soon.</p>
-            <p class="bio"><strong>Why it was made:</strong> Made for that one-more-run feeling: blocks falling faster, lines clearing cleaner, and the storm building until one perfect drop saves the board. Pure arcade pressure, no filler.</p>
+            <button type="button" class="bio-btn" aria-expanded="false">BIO</button>
+            <p class="bio" hidden>Made for that one-more-run feeling: blocks falling faster, lines clearing cleaner, and the storm building until one perfect drop saves the board. Pure arcade pressure, no filler.</p>
             <div class="btns">
               <a class="btn play" href="stack-blitz/">&#9654; Play</a>
             </div>
@@ -223,7 +229,8 @@ if(d&&d.v&&d.v!==V&&sessionStorage.getItem("psv")!==d.v){sessionStorage.setItem(
             </div>
             <h3>Punny's Bamboo Breakout</h3>
             <p>Eat bamboo, dodge the hunters, rule the jungle. 20 levels of maze chase with Punny the Panda.</p>
-            <p class="bio"><strong>Why it was made:</strong> Punny the Panda needed a jungle worth escaping through, so the maze chase got bamboo, hunters, and twenty levels of close calls. Cute on the surface, ruthless underneath.</p>
+            <button type="button" class="bio-btn" aria-expanded="false">BIO</button>
+            <p class="bio" hidden>Punny the Panda needed a jungle worth escaping through, so the maze chase got bamboo, hunters, and twenty levels of close calls. Cute on the surface, ruthless underneath.</p>
             <div class="btns">
               <a class="btn play" href="https://muse.ai/s/punny-s-bamboo-blitz-nk6xrxsx0c60xcl/aWcJAssc_KciT9lthxcCaZHb14jiatgEvd2Glu08cMc">&#9654; Play</a>
             </div>
@@ -235,7 +242,8 @@ if(d&&d.v&&d.v!==V&&sessionStorage.getItem("psv")!==d.v){sessionStorage.setItem(
             </div>
             <h3>Punny's Wild Run</h3>
             <p>Race through 8 worlds with Punny the Panda — jumps, slides, and boss fights.</p>
-            <p class="bio"><strong>Why it was made:</strong> Punny was too fast to stay in one maze. Wild Run lets him tear through eight worlds, jumping, sliding, and fighting bosses the whole way.</p>
+            <button type="button" class="bio-btn" aria-expanded="false">BIO</button>
+            <p class="bio" hidden>Punny was too fast to stay in one maze. Wild Run lets him tear through eight worlds, jumping, sliding, and fighting bosses the whole way.</p>
             <div class="btns"><a class="btn play" href="https://muse.ai/s/punny-s-bamboo-blitz-runner-2-xlxb764xxxbxofxs5/LhGRY8FPbRYGmaZH-vnMlmS0pHn-9BVxlUHsLGzxk0Q" target="_blank" rel="noopener">&#9654; Play</a></div>
           </div>
           <div class="card">
@@ -245,7 +253,8 @@ if(d&&d.v&&d.v!==V&&sessionStorage.getItem("psv")!==d.v){sessionStorage.setItem(
             </div>
             <h3>EXIT 15: APOCALYPSE</h3>
             <p>SWIFT and PLUTO rescue Kearny from the zombie outbreak. Twin-stick action.</p>
-            <p class="bio"><strong>Why it was made:</strong> The Exit 15 story turned darker: zombies instead of aliens, and Pluto fighting right beside SWIFT to rescue Kearny. Same hometown, whole new nightmare.</p>
+            <button type="button" class="bio-btn" aria-expanded="false">BIO</button>
+            <p class="bio" hidden>The Exit 15 story turned darker: zombies instead of aliens, and Pluto fighting right beside SWIFT to rescue Kearny. Same hometown, whole new nightmare.</p>
             <div class="btns">
               <a class="btn play" href="exit-15-apocalypse/">&#9654; Play</a>
             </div>
@@ -257,7 +266,8 @@ if(d&&d.v&&d.v!==V&&sessionStorage.getItem("psv")!==d.v){sessionStorage.setItem(
             </div>
             <h3>EXIT 15: Home Turf</h3>
             <p>Open-world Kearny crime action. Prototype — take SWIFT's streets for a spin.</p>
-            <p class="bio"><strong>Why it was made:</strong> Every hero needs home streets worth defending. Home Turf opens Kearny up and lets players roam it, testing what an open-world Exit 15 could become.</p>
+            <button type="button" class="bio-btn" aria-expanded="false">BIO</button>
+            <p class="bio" hidden>Every hero needs home streets worth defending. Home Turf opens Kearny up and lets players roam it, testing what an open-world Exit 15 could become.</p>
             <div class="btns">
               <a class="btn play" href="https://muse.ai/s/exit-15-home-turf-feel-prototype-xbxd6xy2xgxoxxxyzxn/hCbQP04H84Zpw5NZy6c9GzsipTLRxLNT-xs93ETDDow">&#9654; Play</a>
             </div>
@@ -268,7 +278,8 @@ if(d&&d.v&&d.v!==V&&sessionStorage.getItem("psv")!==d.v){sessionStorage.setItem(
             </div>
             <h3>CRITTER KINGDOM: THE HUNT</h3>
             <p>Survive the night in the wilderness. Rescue your friends and stay ahead of Panthor.</p>
-            <p class="bio"><strong>Why it was made:</strong> Critter Kingdom comes from real pets, past and present — the ones who ruled the house and the ones still missed. The Hunt turns that love into a wilderness survival story, rescuing friends and staying ahead of Panthor.</p>
+            <button type="button" class="bio-btn" aria-expanded="false">BIO</button>
+            <p class="bio" hidden>Critter Kingdom comes from real pets, past and present — the ones who ruled the house and the ones still missed. The Hunt turns that love into a wilderness survival story, rescuing friends and staying ahead of Panthor.</p>
             <div class="btns">
               <a class="btn play" href="critter-kingdom-the-hunt/">&#9654; Play</a>
             </div>
@@ -283,7 +294,8 @@ if(d&&d.v&&d.v!==V&&sessionStorage.getItem("psv")!==d.v){sessionStorage.setItem(
             </div>
             <h3>Family Rescue</h3>
             <p>Squad up and bring the family home. Tactical rescue action from Pryntopia Studio.</p>
-            <p class="bio"><strong>Why it was made:</strong> Made around one idea: nobody gets left behind. Squad up, move smart, and bring everybody home — that mission drives every level.</p>
+            <button type="button" class="bio-btn" aria-expanded="false">BIO</button>
+            <p class="bio" hidden>Made around one idea: nobody gets left behind. Squad up, move smart, and bring everybody home — that mission drives every level.</p>
             <div class="btns">
               <a class="btn play locked" href="#" data-locked="dzAtYnRBeXdGT2I5Q2tWTng3dmVfVkJjclVVZTRLbXh4NnEzYUhsX3h2Vy96bHhkenhlZnh4dXg2Y2otZXVjc2VyLXlsaW1hZi9zL2lhLmVzdW0vLzpzcHR0aA==" data-game="Family Rescue">&#128274; Play</a>
             </div>
@@ -295,7 +307,8 @@ if(d&&d.v&&d.v!==V&&sessionStorage.getItem("psv")!==d.v){sessionStorage.setItem(
             </div>
             <h3>Spirit of the Eagle</h3>
             <p>Take flight on a journey of strength, survival, and legend.</p>
-            <p class="bio"><strong>Why it was made:</strong> Built as a flight of strength and legend, following an eagle that refuses to come down. A quieter, prouder kind of adventure in the Pryntopia lineup.</p>
+            <button type="button" class="bio-btn" aria-expanded="false">BIO</button>
+            <p class="bio" hidden>Built as a flight of strength and legend, following an eagle that refuses to come down. A quieter, prouder kind of adventure in the Pryntopia lineup.</p>
             <div class="btns">
               <a class="btn play locked" href="#" data-locked="OEdTdnIxRkJwRGtuNWF3dmFobmpmb2gwOERlZTJVRkRNWHhBNXJ5MzV6dC9oeHR4bzRzZnh4dXg2Ymx4LXNlbGdhZS1uYWNpcmVtYS1lY3JvZi1lbGdhZS9zL2lhLmVzdW0vLzpzcHR0aA==" data-game="Spirit of the Eagle">&#128274; Play</a>
             </div>
@@ -307,7 +320,8 @@ if(d&&d.v&&d.v!==V&&sessionStorage.getItem("psv")!==d.v){sessionStorage.setItem(
             </div>
             <h3>Bunk Bed Bros</h3>
             <p>Army and Jr brawl through the neighborhood in this two-player beat-'em-up.</p>
-            <p class="bio"><strong>Why it was made:</strong> A neighborhood brawl with brotherly energy — Army and Jr. throwing hands side by side. Made to be played together, argued over, and run back immediately.</p>
+            <button type="button" class="bio-btn" aria-expanded="false">BIO</button>
+            <p class="bio" hidden>A neighborhood brawl with brotherly energy — Army and Jr. throwing hands side by side. Made to be played together, argued over, and run back immediately.</p>
             <div class="btns">
               <a class="btn play locked" href="#" data-locked="WW1vTUdwLXh5NkQtd0Y4YW1LeW1GV1RaUlFCYXRaV1RmVDNJTDhpN0NvZy9reGd4eWZ4NG54c3hyeDZreHF4LXNvcmItZGViLWtudWIvcy9pYS5lc3VtLy86c3B0dGg=" data-game="Bunk Bed Bros">&#128274; Play</a>
             </div>
@@ -319,7 +333,8 @@ if(d&&d.v&&d.v!==V&&sessionStorage.getItem("psv")!==d.v){sessionStorage.setItem(
             </div>
             <h3>EXIT 15: The Alien War</h3>
             <p>Run-and-gun through the alien occupation. Six stages, four guns, no mercy.</p>
-            <p class="bio"><strong>Why it was made:</strong> The invasion escalates into all-out war: six stages, four guns, and no mercy. Made for players who wanted Exit 15 at full run-and-gun speed.</p>
+            <button type="button" class="bio-btn" aria-expanded="false">BIO</button>
+            <p class="bio" hidden>The invasion escalates into all-out war: six stages, four guns, and no mercy. Made for players who wanted Exit 15 at full run-and-gun speed.</p>
             <div class="btns">
               <a class="btn play locked" href="#" data-locked="TTFCcVp0M3VaMEhTcjRuNW9YTUt1R0hnUjV3ZUpYUU0zTmtNOEc2dXlvLS9seDd1eHh4d21uc3g2MHhweC1yYXctbmVpbGEtZWh0LTUxLXRpeGUvcy9pYS5lc3VtLy86c3B0dGg=" data-game="EXIT 15: The Alien War">&#128274; Play</a>
             </div>
@@ -331,7 +346,8 @@ if(d&&d.v&&d.v!==V&&sessionStorage.getItem("psv")!==d.v){sessionStorage.setItem(
             </div>
             <h3>The Adventures of Prince Pluto</h3>
             <p>Help Prince Pluto win back his crown in this storybook adventure.</p>
-            <p class="bio"><strong>Why it was made:</strong> Pluto as royalty just made sense. Prince Pluto's crown was stolen, and his storybook adventure to win it back gives Pluto the hero's journey he always acted like he deserved.</p>
+            <button type="button" class="bio-btn" aria-expanded="false">BIO</button>
+            <p class="bio" hidden>Pluto as royalty just made sense. Prince Pluto's crown was stolen, and his storybook adventure to win it back gives Pluto the hero's journey he always acted like he deserved.</p>
             <div class="btns">
               <a class="btn play locked" href="#" data-locked="UUc4US1paC16UDU1R0hBcWdkZGVuSWY0cFNxbTlQWjRJek1GWGJFbnJGNS91NXB4ZmVyNnV4NnNhLW90dWxwLWVjbmlycC1mby1zZXJ1dG5ldmRhLWVodC9zL2lhLmVzdW0vLzpzcHR0aA==" data-game="The Adventures of Prince Pluto">&#128274; Play</a>
             </div>
@@ -342,7 +358,8 @@ if(d&&d.v&&d.v!==V&&sessionStorage.getItem("psv")!==d.v){sessionStorage.setItem(
             </div>
             <h3>CRITTER KINGDOM: THE LAST GOOD DOGS</h3>
             <p>Bosco and Akilliz escape Betty the Baddie through the dingy neighborhood.</p>
-            <p class="bio"><strong>Why it was made:</strong> Inspired by real pets, past and present, and the loyalty only good dogs bring. Bosco and Akilliz escaping Betty the Baddie is Critter Kingdom at its most heartfelt — and its dingiest.</p>
+            <button type="button" class="bio-btn" aria-expanded="false">BIO</button>
+            <p class="bio" hidden>Inspired by real pets, past and present, and the loyalty only good dogs bring. Bosco and Akilliz escaping Betty the Baddie is Critter Kingdom at its most heartfelt — and its dingiest.</p>
             <div class="btns">
               <a class="btn play locked" href="#" data-locked="L3Nnb2QtZG9vZy10c2FsLWVodC1tb2RnbmlrLXJldHRpcmM=" data-game="CRITTER KINGDOM: THE LAST GOOD DOGS">&#128274; Play</a>
             </div>
@@ -353,7 +370,8 @@ if(d&&d.v&&d.v!==V&&sessionStorage.getItem("psv")!==d.v){sessionStorage.setItem(
             </div>
             <h3>Party Picks Play-Along</h3>
             <p>Play along with the Party Picks videos — pick your favorites and see if you match the crowd.</p>
-            <p class="bio"><strong>Why it was made:</strong> Made so watching turns into playing. Pick your favorites, match the crowd, and argue about the results — the videos were only half the fun.</p>
+            <button type="button" class="bio-btn" aria-expanded="false">BIO</button>
+            <p class="bio" hidden>Made so watching turns into playing. Pick your favorites, match the crowd, and argue about the results — the videos were only half the fun.</p>
             <div class="btns">
               <a class="btn download" href="https://apps.apple.com/app/id6841023980">Download on the App Store</a>
             </div>
@@ -376,7 +394,8 @@ if(d&&d.v&&d.v!==V&&sessionStorage.getItem("psv")!==d.v){sessionStorage.setItem(
             </div>
             <h3>STA: Kart</h3>
             <p>Race the whole STA crew. Pick your racer and hit the track.</p>
-            <p class="bio"><strong>Why it was made:</strong> The STA crew works hard, so they got a track to settle it on. Kart racing with the whole roster, bragging rights included.</p>
+            <button type="button" class="bio-btn" aria-expanded="false">BIO</button>
+            <p class="bio" hidden>The STA crew works hard, so they got a track to settle it on. Kart racing with the whole roster, bragging rights included.</p>
             <p class="concept-tag">Concept</p>
           </div>
 
@@ -386,7 +405,8 @@ if(d&&d.v&&d.v!==V&&sessionStorage.getItem("psv")!==d.v){sessionStorage.setItem(
             </div>
             <h3>STA: Hold the Line</h3>
             <p>Hold your ground and protect the line. STA defense strategy.</p>
-            <p class="bio"><strong>Why it was made:</strong> Defense wins games. Hold the Line turns STA grit into strategy: protect your ground, hold your line, and don't break.</p>
+            <button type="button" class="bio-btn" aria-expanded="false">BIO</button>
+            <p class="bio" hidden>Defense wins games. Hold the Line turns STA grit into strategy: protect your ground, hold your line, and don't break.</p>
             <p class="concept-tag">Concept</p>
           </div>
         </div>
@@ -554,6 +574,16 @@ window.PRYN_ADS = {
   window.addEventListener('focus', maybePostGame);
   maybePostGame();
 })();
+</script>
+<script>
+document.querySelectorAll('.bio-btn').forEach(function(b){
+  b.addEventListener('click',function(){
+    var p=b.nextElementSibling;
+    var open=p.hasAttribute('hidden');
+    if(open){p.removeAttribute('hidden');}else{p.setAttribute('hidden','');}
+    b.setAttribute('aria-expanded',open?'true':'false');
+  });
+});
 </script>
 </body>
 </html>
