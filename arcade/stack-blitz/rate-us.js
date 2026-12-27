@@ -30,7 +30,7 @@
       '<div style="background:#1b7bff;color:#fff;font-weight:900;font-size:30px;letter-spacing:.5px;padding:14px 44px 12px">RATE US</div>' +
       '<button id="pr-rate-close" aria-label="Close" style="position:absolute;top:8px;right:12px;background:none;border:0;color:#0b3d91;font-size:28px;font-weight:900;line-height:1;cursor:pointer">\u00d7</button>' +
       '<div style="padding:18px 20px 34px">' +
-      '<div style="color:#2b1a9e;font-weight:800;font-size:20px;line-height:1.25">Enjoying Stack Blitz?<br>Rate our game!</div>' +
+      '<div style="color:#2b1a9e;font-weight:800;font-size:20px;line-height:1.25">Enjoying Stackstorm Blitz?<br>Rate our game!</div>' +
       '<div aria-hidden="true" style="margin:16px 0;background:#8fc2ff;border-radius:12px;padding:10px 0;font-size:40px;letter-spacing:4px;color:#ffc400;text-shadow:0 2px 0 #e08a00">\u2605\u2605\u2605\u2605\u2605</div>' +
       '<button id="pr-rate-submit" style="background:#19d400;color:#fff;border:0;border-radius:12px;font-weight:900;font-size:20px;padding:12px 42px;cursor:pointer;box-shadow:0 4px 0 #0f9b00">SUBMIT!</button>' +
       '<div style="margin-top:12px"><button id="pr-rate-later" style="background:none;border:0;color:#2b1a9e;font-weight:700;font-size:14px;cursor:pointer">Not now</button></div>' +

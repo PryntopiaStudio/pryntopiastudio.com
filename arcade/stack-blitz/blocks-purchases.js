@@ -1,4 +1,4 @@
-/* Stack Blitz StoreKit bridge — @capgo/native-purchases (StoreKit 2).
+/* Stackstorm Blitz StoreKit bridge — @capgo/native-purchases (StoreKit 2).
    Product: com.pryntopiastudio.pryntopiablocks.remove_ads ($2.99 non-consumable).
    Never throws. On web / no native plugin: {ok:false,reason:'unavailable'}. */
 (function(){'use strict';
