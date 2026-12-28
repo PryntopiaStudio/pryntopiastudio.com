@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <style id="prynIntroCritical">html,body{background:#000!important}body>*:not(#prynIntro){visibility:hidden!important}body.prynIntroDone>*:not(#prynIntro){visibility:visible!important}</style>
-<!-- Cache fix 20261226-16: GitHub Pages sends fixed max-age=600 and allows no custom headers.
+<!-- Cache fix 20261228-2: GitHub Pages sends fixed max-age=600 and allows no custom headers.
      On EVERY site update, bump this version AND /version.json together so returning
      visitors auto-reload the fresh page instead of a cached copy. -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <script>
-(function(){var V="20261226-16";
+(function(){var V="20261228-2";
 window.addEventListener("pageshow",function(e){if(e.persisted)location.reload();});
 if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});}
 if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});}).catch(function(){});}
@@ -116,7 +116,7 @@ if(d&&d.v&&d.v!==V&&sessionStorage.getItem("psv")!==d.v){sessionStorage.setItem(
      space left under the header — flex gives it that height, down to
      just above the safe-area padding, so the whole board is on screen. */
   .board-wrap{position:relative;width:min(calc(100vw - 16px),calc(var(--board-h)*0.74),740px);
-    height:100%;min-height:0;min-width:220px;
+    flex:1 1 auto;min-height:0;min-width:220px;
     border-radius:18px;overflow:hidden;
     border:3px solid var(--line);box-shadow:0 18px 44px rgba(0,0,0,.55), inset 0 0 0 2px rgba(0,0,0,.5);
     background:#0d1230;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -449,16 +449,21 @@ function drawBlock(ctx,x,y,w,h,type,alpha){
   ctx.fill();
   ctx.restore();
 }
-function resizeBoard(){
+function syncBoardSize(){
   var wrap=document.getElementById("boardWrap");
   var w=wrap.clientWidth, h=wrap.clientHeight, dpr=Math.min(2,window.devicePixelRatio||1);
-  boardCv.width=w*dpr; boardCv.height=h*dpr;
+  if(!w||!h) return null;
+  if(boardCv.width!==Math.round(w*dpr)||boardCv.height!==Math.round(h*dpr)){
+    boardCv.width=w*dpr; boardCv.height=h*dpr;
+  }
   bctx.setTransform(dpr,0,0,dpr,0,0);
-  draw();
+  return {w:w,h:h};
 }
+function resizeBoard(){ if(syncBoardSize()) draw(); }
 function draw(){
   if(!grid) return;
-  var w=boardCv.clientWidth||300, h=boardCv.clientHeight||600, cw=w/COLS, ch=h/ROWS;
+  var size=syncBoardSize(); if(!size) return;
+  var w=size.w, h=size.h, cw=w/COLS, ch=h/ROWS;
   bctx.clearRect(0,0,w,h);
   bctx.strokeStyle="rgba(255,255,255,.07)"; bctx.lineWidth=1;
   for(var x=1;x<COLS;x++){ bctx.beginPath(); bctx.moveTo(x*cw,0); bctx.lineTo(x*cw,h); bctx.stroke(); }
@@ -828,6 +833,7 @@ document.addEventListener("keyup",function(e){ if(e.key==="ArrowDown") softHeld=
   wrap.addEventListener("pointercancel",function(){active=false;});
 })();
 window.addEventListener("resize",resizeBoard);
+if(window.ResizeObserver) new ResizeObserver(resizeBoard).observe(document.getElementById("boardWrap"));
 if(window.visualViewport) window.visualViewport.addEventListener("resize",resizeBoard);
 grid=emptyGrid(); queue=[]; bag=[]; score=0; lines=0; level=1;
 while(queue.length<4) queue.push(nextType());
