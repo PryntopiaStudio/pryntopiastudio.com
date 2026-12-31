@@ -1,24 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://pryntopiastudio.com/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://pryntopiastudio.com/arcade/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://pryntopiastudio.com/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://pryntopiastudio.com/apps/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://pryntopiastudio.com/videos/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://pryntopiastudio.com/stores/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://pryntopiastudio.com/arcade/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://pryntopiastudio.com/arcade/bubble-blitz/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://pryntopiastudio.com/arcade/exit-15-invasion/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://pryntopiastudio.com/sta/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://pryntopiastudio.com/about/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://pryntopiastudio.com/contact/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://pryntopiastudio.com/privacy/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://pryntopiastudio.com/support/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://pryntopiastudio.com/support/prynmeals/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://pryntopiastudio.com/privacy/arcade/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://pryntopiastudio.com/privacy/bubble-blitz/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://pryntopiastudio.com/privacy/coach-organizer/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://pryntopiastudio.com/privacy/danzora/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://pryntopiastudio.com/privacy/data-hush/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://pryntopiastudio.com/privacy/exit-15/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://pryntopiastudio.com/privacy/kjv-bible/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://pryntopiastudio.com/privacy/party-picks/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://pryntopiastudio.com/privacy/play-designer/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://pryntopiastudio.com/privacy/pryn-voice/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://pryntopiastudio.com/privacy/prynmeals/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://pryntopiastudio.com/privacy/prynplan/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://pryntopiastudio.com/privacy/pryntopia-blocks/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://pryntopiastudio.com/privacy/pryntopia-studio/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://pryntopiastudio.com/privacy/pryntranslate/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://pryntopiastudio.com/privacy/pryntwin/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://pryntopiastudio.com/privacy/prynmeals/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://pryntopiastudio.com/support/prynmeals/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://pryntopiastudio.com/privacy/stack-blitz/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://pryntopiastudio.com/privacy/timmy-math.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://pryntopiastudio.com/privacy/timmy-spelling.html</loc><lastmod>2026-12-13</lastmod></url>
 </urlset>
